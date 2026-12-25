@@ -1,0 +1,36 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+const {criarAmbiente,criarLocalStorage}=require('../testes-v47/lib/env');
+const F=require('../testes-v47/fixtures');
+const pwa=path.join(__dirname,'../pwa/app');
+let R=[];const t=(id,n,ok,ev)=>R.push({id,nome:n,status:ok===null?'BLOCKED':ok?'PASS':'FAIL',ev:String(ev||'')});
+const ls=criarLocalStorage();const a=criarAmbiente(pwa,{localStorage:ls});const api=a.sandbox.BipNotaPuro;
+const url='https://sat.sef.sc.gov.br/nfce/consulta?p='+F.CHAVE_FISCAL+'|2|1|1|HASH';
+t('V505-MANUAL-URL','texto colado URL -> processador central',api.processarEntradaQr('veja '+url,'manual').chave===F.CHAVE_FISCAL,'manual');
+t('V505-MANUAL-CHAVE','chave44 colada -> processador central',!!api.processarEntradaQr(F.CHAVE_FISCAL,'manual'),'chave');
+const pdf='%PDF-1.4\n1 0 obj<</Length 90>>stream\nBT ('+url+') Tj ET\nendstream endobj %%EOF';
+const pdfQr=api.processarEntradaQr(api.extrairTextoDePdfBytes(new TextEncoder().encode(pdf)),'pdf');
+t('V505-PDF','PDF texto -> QR extraido',!!pdfQr&&pdfQr.chave===F.CHAVE_FISCAL&&pdfQr.oficial===false,'pdf nao oficial');
+t('V505-INV','entrada invalida nao inventa',api.processarEntradaQr('sem qr','manual')===null,'null');
+// Jornada sintetica: nunca oficial, fora do saldo, CSV rotulo teste
+let compra=api.normalizarCompra({id:'j505',loja:'Aguardando',data:'2026-12-24',total:0,itens:[],pendente:true,fonteDados:'pendente',chaveNfce:F.CHAVE_FISCAL,statusCaptura:'fiscal'});
+const dados=api.parseDanfeSefaz(F.danfeFiscal({}));
+api.aplicarDanfeNaCompra(compra,Object.assign({},dados,{chave:F.CHAVE_FISCAL,origem:'teste-sintetico'}));
+compra=api.normalizarCompra(compra);
+t('V505-SINT','sintetico fonte=teste total 38,88',compra.fonteDados==='teste'&&compra.total===38.88,compra.fonteDados);
+t('V505-SALDO','teste fora do saldo confirmado',!api.compraConfirmada(compra)&&api.rotuloFonteDados(compra).includes('não oficial'),api.rotuloFonteDados(compra));
+a.api.estado.compras=[compra];a.api.salvar();
+const b=criarAmbiente(pwa,{localStorage:ls});const rec=b.api.estado.compras.find(x=>x.id==='j505');
+const csv=b.sandbox.BipNotaPuro.gerarCsvCompras([rec]);fs.writeFileSync(path.join(__dirname,'jornada-v505.csv'),csv);
+t('V505-CSV','CSV sintetico NAO oficial',csv.includes('Documento de teste')&&!csv.includes('Confirmado por fonte oficial')&&csv.includes('38,88'),'jornada-v505.csv');
+t('V505-PERSIST','reabrir recupera teste identico',!!rec&&rec.fonteDados==='teste'&&rec.total===38.88,'persist');
+// oficial so com origem oficial explicita
+let c2=api.normalizarCompra({id:'o',loja:'L',data:'2026-12-24',total:0,itens:[],pendente:true,fonteDados:'pendente',chaveNfce:F.CHAVE_FISCAL});
+api.aplicarDanfeNaCompra(c2,Object.assign({},api.parseDanfeSefaz(F.danfeFiscal({})),{chave:F.CHAVE_FISCAL,origem:'sefaz'}));
+t('V505-SEFAZ-GENERICO','origem sefaz generica NAO vira oficial',c2.fonteDados!=='oficial',c2.fonteDados);
+t('V505-VERSAO','versao unica v50.5-SC',api.APP_VERSAO==='v50.5-SC',api.APP_VERSAO);
+t('V505-REAL','QR real/Samsung/SEF oficial/PHP',null,'amostra real ausente; Samsung fisico; Cloudflare/certificado; sem php');
+console.log(R.map(x=>x.id+' '+x.status+' '+x.nome+' — '+x.ev).join('\n'));
+const res={pass:R.filter(x=>x.status==='PASS').length,fail:R.filter(x=>x.status==='FAIL').length,blocked:R.filter(x=>x.status==='BLOCKED').length};
+console.log('TOTAL',JSON.stringify(res));fs.writeFileSync(path.join(__dirname,'resultado-v505.json'),JSON.stringify({resumo:res,testes:R},null,2));
+if(res.fail)process.exit(1);

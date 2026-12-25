@@ -1,0 +1,20 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50-SC — RELATORIO TECNICO / AUDITORIA
+Base: BIPNOTA_MVP_V49_SC_CORRIGIDO.zip sha256 20744a13f340f8b9018951c8b6bd23ca71d403bd97c423f2325613ed262c88fe (preservada, copia isolada v50-sc-trabalho)
+Estado: candidata local NAO PUBLICADA, NAO APROVADA PARA VENDA. Producao/Hostinger/DNS nao alterados.
+
+INVENTARIO: PWA (app.js/index/styles/sw/manifest/icones/jsQR), Android WebView (MainActivity/Chave44/ContratoAtlas/DanfeParserJs/SefazUrlBuilder, assets identicos a PWA), backend consulta-sefaz.php, testes T01-T20 + v48/v49/v50 + Java contrato.
+Funcional: captura QR/galeria, pendencia antes camera, fila, dedup chave44, P14 soma, P29 gerencial, P31 voz confirmada, historico/filtros, relatorios, backup/restauracao com originais, offline SW, licenca/convite/influencer/presente (escrita producao bloqueada no debug).
+Parcial/externo: consulta oficial SC (Cloudflare humano), XML (certificado contabilista vinculado BT 2026-003), OCR sem dependencia externa completa, PHP real sem binario local, Samsung/camera/QR real nao provados.
+
+CORRECOES V50:
+1. Versao unica v50-SC (app/SW/index/manifest/APK versionCode 50), assets Android = PWA (diff binario).
+2. Proveniencia explicita fonteDados: oficial/ocr/consumidor/pendente, exibida no historico e CSV; OCR nunca rotulado oficial.
+3. Recuperacao de processamento interrompido (>2min ou sem timestamp) volta a pendente retomavel, sem sumir/duplicar; tentativas + historicoProcessamento por compra.
+4. Exportacao CSV de relatorio com fonte/confirmada/chave.
+5. PHP: somente POST, corpo <=2MB, nosniff/no-referrer, XML sem DTD/entidade e LIBXML_NONET (XXE).
+6. Regressao TDZ encontrada e corrigida (carregar antes de const).
+
+SEGURANCA: sem segredo no cliente/APK (debug isolado, escrita producao bloqueada), XSS escapado (T20), backup sem segredo licenca, URL fiscal so https .gov.br, captcha nao burlado, dados locais por aparelho (sem multiusuario servidor).
+DESEMPENHO: confirmacao captura imediata antes consulta, fila assincrona, SW network-first critico/cache offline, imagem reduzida, centavos inteiros.
+PENDENCIAS REAIS: QR real SC, Samsung fisico, requisito SEF-SC ou validacao humana Android, PHP real cURL, rotacao codigo proprietario servidor, autorizacao expressa publicacao/venda.

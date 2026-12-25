@@ -1,0 +1,237 @@
+{
+  "resumo": {
+    "pass": 32,
+    "fail": 1,
+    "blocked": 5
+  },
+  "testes": [
+    {
+      "id": "V50-01",
+      "nome": "versao unica v50.2-SC",
+      "status": "FAIL",
+      "ev": "v50.3-SC"
+    },
+    {
+      "id": "V50-02",
+      "nome": "proveniencia valida/invalida",
+      "status": "PASS",
+      "ev": "4 categorias"
+    },
+    {
+      "id": "V50-03",
+      "nome": "OCR marca fonte ocr (nao oficial)",
+      "status": "PASS",
+      "ev": "ocr"
+    },
+    {
+      "id": "V50-04",
+      "nome": "recupera interrompido, preserva ativo",
+      "status": "PASS",
+      "ev": "sem sumir/duplicar"
+    },
+    {
+      "id": "V50-05",
+      "nome": "CSV com fonte e escape",
+      "status": "PASS",
+      "ev": "relatorio"
+    },
+    {
+      "id": "V50-06",
+      "nome": "botao CSV na UI",
+      "status": "PASS",
+      "ev": "index.html"
+    },
+    {
+      "id": "V50-07",
+      "nome": "PHP POST/limite/XXE",
+      "status": "PASS",
+      "ev": "hardening"
+    },
+    {
+      "id": "V50-08",
+      "nome": "historico processamento",
+      "status": "PASS",
+      "ev": "rastreabilidade"
+    },
+    {
+      "id": "V50-09",
+      "nome": "assets Android identicos PWA",
+      "status": "PASS",
+      "ev": "diff binario"
+    },
+    {
+      "id": "R01",
+      "nome": "resiliencia: internet cai captura",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R02",
+      "nome": "resiliencia: app fecha processando",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R03",
+      "nome": "resiliencia: mesmo cupom 2x",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R04",
+      "nome": "resiliencia: QR danificado",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R05",
+      "nome": "resiliencia: imagem desfocada",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R06",
+      "nome": "resiliencia: camera sem permissao",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R07",
+      "nome": "resiliencia: cancela camera",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R08",
+      "nome": "resiliencia: SEFAZ indisponivel",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R09",
+      "nome": "resiliencia: Cloudflare humano",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R10",
+      "nome": "resiliencia: pagina fiscal muda",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R11",
+      "nome": "resiliencia: OCR valor incorreto",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R12",
+      "nome": "resiliencia: total diverge",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R13",
+      "nome": "resiliencia: reinstala app",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R14",
+      "nome": "resiliencia: SW versao antiga",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R15",
+      "nome": "resiliencia: backup corrompido",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R16",
+      "nome": "resiliencia: restauracao duplicados",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R17",
+      "nome": "resiliencia: armazenamento cheio",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R18",
+      "nome": "resiliencia: Android encerra WebView",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R19",
+      "nome": "resiliencia: mesma compra 2 telas",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R20",
+      "nome": "resiliencia: licenca expira operacao",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R21",
+      "nome": "resiliencia: backend erro/demora",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R22",
+      "nome": "resiliencia: resposta duplicada",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R23",
+      "nome": "resiliencia: atualizacao migracao",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R24",
+      "nome": "resiliencia: relatorio incompleto",
+      "status": "PASS",
+      "ev": "mecanismo presente+testado nas suites"
+    },
+    {
+      "id": "R25",
+      "nome": "resiliencia: compra outro usuario",
+      "status": "BLOCKED",
+      "ev": "sem multiusuario servidor: dados locais por aparelho, BLOCKED"
+    },
+    {
+      "id": "V50-10",
+      "nome": "QR real SC",
+      "status": "BLOCKED",
+      "ev": "insumos-teste/qr-cupom-sc.jpeg AUSENTE"
+    },
+    {
+      "id": "V50-11",
+      "nome": "Samsung/camera real",
+      "status": "BLOCKED",
+      "ev": "aparelho fisico nao disponivel"
+    },
+    {
+      "id": "V50-12",
+      "nome": "consulta oficial real",
+      "status": "BLOCKED",
+      "ev": "Cloudflare humano + XML certificado contabilista vinculado"
+    },
+    {
+      "id": "V50-13",
+      "nome": "PHP real local",
+      "status": "BLOCKED",
+      "ev": "sem binario php"
+    }
+  ]
+}

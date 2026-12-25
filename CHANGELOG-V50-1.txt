@@ -1,0 +1,2 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+v50.2-SC: build debug/release seguro fail-closed; endpoints fixos; allowlist SC backend; limite resposta 2MB; testes resiliencia executaveis; testes parser PHP; APK recompilado v51.

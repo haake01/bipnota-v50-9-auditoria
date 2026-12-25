@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#0b7a3e"/>
+<rect x="66" y="66" width="380" height="380" rx="52" fill="none" stroke="#ffd21f" stroke-width="25"/>
+<path d="M185 105h142v185l-10-19-10 19-10-19-10 19-10-19-10 19-10-19-10 19-10-19-10 19-10-19-10 19-10-19z" fill="#ffffff"/>
+<rect x="212" y="145" width="88" height="19" rx="9" fill="#0b7a3e"/>
+<rect x="212" y="183" width="88" height="19" rx="9" fill="#9fd4b2"/>
+<rect x="212" y="221" width="64" height="19" rx="9" fill="#9fd4b2"/>
+<circle cx="340" cy="278" r="48" fill="#ffd21f" stroke="#ffffff" stroke-width="6"/>
+<text x="340" y="297" font-family="Arial,sans-serif" font-size="44" font-weight="bold" fill="#17251b" text-anchor="middle">R$</text>
+<text x="256" y="392" font-family="Arial,sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="middle">BipNota</text>
+</svg>

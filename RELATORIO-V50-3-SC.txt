@@ -1,0 +1,30 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50.3-SC — ORDEM EXECUTIVA DEFINITIVA (24/12/2026)
+Base: V50.2-SC preservada (ZIP SHA-256 486e20343ab0cd1ce7ed2e7ac5f5e98292b0395a83e587c7a5d4093a68ee7dde).
+Nada publicado em producao. Debug isolado mantido.
+
+CORRECOES (causa-raiz, achadas em revisao adversarial):
+1. parseValor('1e5') retornava 15 (letras removidas) -> agora 0; 'R$ 10,00' segue 10.
+2. CSV: ' @SUM(1)' com espacos nao era neutralizado -> prefixo apostrofo.
+3. dataValidaISO aceitava 2026-02-30 -> calendario real (bissexto ok).
+Versao reconciliada: v50.3-SC / versionCode 53 / com.bipnota.atlas em PWA, SW, manifest, build-config, Gradle, APK. Assets Android = PWA.
+
+TESTES EXECUTADOS AGORA:
+- V50.3 integral: 12 PASS / 0 FAIL / 4 BLOCKED; 30/30 ciclos jornada local
+  (salvar->fechar->reabrir mesmo localStorage->historico->CSV conferido);
+  100/100 combinacoes valor x fonte x pendente.
+- T01-T20: 19 PASS / 0 FAIL / 1 BLOCKED (camera fisica).
+- V48: PASS com BLOCKED QR real/SEF; V49/V50/V50.1: unico FAIL = assert
+  de versao antiga (v50.2), esperado apos bump; demais PASS/BLOCKED iguais.
+- Java contrato Android: 26 PASS (build-manual).
+- APK debug compilado, apksigner v2+v3 Verifies, versionCode 53.
+  APK INSTALADO/EXECUTADO: NAO (sem emulador/dispositivo). Camera: NAO TESTADA.
+
+BLOCKED reais: QR NFC-e real SC ausente; Samsung fisico; consulta oficial
+SEF-SC (Cloudflare humano / certificado contabilista vinculado); PHP real
+(sem binario); auth/licenca servidor; rotacao codigo proprietario; Cakto PJ.
+Limitacao P3: fonteDados='pendente' com pendente=false (legado/manual) entra
+no saldo pela flag (spec T03) mas rotulo diz pendente de confirmacao.
+
+CLASSIFICACAO: MVP TESTAVEL. Comercial: NO-GO.
+Proxima acao minima: QR real SC + teste Samsung fisico + autorizacao expressa.

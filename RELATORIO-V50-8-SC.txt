@@ -1,0 +1,25 @@
+V50.8-SC (24/12/2026) — v50.8-SC | versionCode 58 | com.bipnota.atlas
+APK: BipNota-v50.8-SC-debug.apk | ZIP: BIPNOTA_MVP_V50_8_SC_CORRIGIDO.zip | tag: v50.8-sc
+Fluxo SEFAZ ASSISTIDO por print/OCR ou manual (validar caixinhas, print lista/total,
+voltar, enviar print, OCR confere soma, pendente ate confirmar; OCR falhou -> total
+manual preservando chave/data). Compartilhamento anti-perda: id unico, estados
+RECEBIDO/EM_PROCESSAMENTO/CONCLUIDO/ERRO_RECUPERAVEL, exclusao so apos confirmar,
+fallback Cache API e erro recuperavel com retentativa/importacao manual.
+Categorias: A unitario/sintetico | B OCR bytes PNG/JPEG | C navegador real |
+D Android compilado/assinado | E Android instalado/camera BLOCKED_EXTERNAL |
+F NFC-e real SC/SEF-SC oficial FLUXO ASSISTIDO (BLOCKED_EXTERNAL sem nota real).
+QR vetorial PDF = subconjunto suportado, nao renderizador universal.
+Dados so neste aparelho, sem sincronizacao; titular+4 mesmo aparelho, backup JSON.
+Comercial NO-GO sem Samsung/camera/NFC-e real/Cakto PJ/auth/rotacao.
+--- abaixo: HISTORICO (versoes anteriores, nao usar) ---
+
+Resultados reais em testes-v508/ (preenchido apos execucao).
+RESULTADOS 24/12/2026 (execucao real nesta rodada):
+A unitario/sintetico: A01-A07 PASS + regressao T01-T20 19 PASS/0 FAIL/1 BLOCKED (camera fisica).
+B OCR bytes: PNG 83440B conf92 e JPG 145679B conf91 -> 24,90/8,49/5,49/-3,88 total 35,00 fonte=ocr (testes-v508/ocr-extraido-*.txt).
+C navegador real Chromium headless-shell: C01-C07 PASS, console 0 erros; CDN OCR interceptada com arquivos locais no sandbox (tunel jsdelivr falhou no Chromium: ERR_TUNNEL_CONNECTION_FAILED) - OCR rodou no navegador com lib/modelo locais.
+D Android: build-manual JDK17+SDK34, Java contrato 26 PASS, apksigner v2+v3 Verifies, versionCode 58/v50.8-SC/com.bipnota.atlas, todos assets APK=PWA (T30).
+E Android instalado/camera fisica: BLOCKED_EXTERNAL. F NFC-e real SC/SEF-SC oficial: BLOCKED_EXTERNAL, fluxo ASSISTIDO.
+Android: setAllowContentAccess(principal) - principal le content:// da galeria/print, SEFAZ nao; RECORD_AUDIO mantido porque gasto por voz e funcao do app (SpeechRecognition), nao so QR/foto.
+T30 PASS + prova negativa: injetar BipNota-v50.7-SC-debug.apk no README -> T30 FAIL; restaurado -> PASS.
+Status: Nucleo GO (teste) | MVP Controlado GO | Comercial NO-GO.

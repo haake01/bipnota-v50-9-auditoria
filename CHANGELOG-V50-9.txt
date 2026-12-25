@@ -1,0 +1,10 @@
+V50.9-SC (24/12/2026) — v50.9-SC | versionCode 59 | com.bipnota.atlas
+APK: BipNota-v50.9-SC-debug.apk | ZIP: BIPNOTA_MVP_V50_9_SC_CORRIGIDO.zip | tag: v50.9-sc
+Correcoes: cache fallback nunca apagado no activate (allowlist), URL/metadados
+integrais no fallback, fonte OCR preservada historico/CSV, 27 UFs por tabela
+assistida (SC 42 homologada; demais nao validadas em aparelho real).
+Fluxo SEFAZ ASSISTIDO print/OCR/manual. Comercial NO-GO sem Samsung/camera/
+NFC-e real/Cakto PJ/auth/rotacao. Base v50.8-SC/58 HISTORICO preservada.
+--- abaixo: HISTORICO ---
+
+Mudancas v50.9 listadas acima.

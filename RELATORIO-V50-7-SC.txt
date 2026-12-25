@@ -1,0 +1,47 @@
+# RELATORIO v50.7-SC
+versionName: v50.7-SC | versionCode: 57 | applicationId: com.bipnota.atlas
+Nao publicado em producao. MVP Controlado: GO (teste). Comercial Completo: NO-GO.
+APK: BipNota-v50.7-SC-debug.apk (debug, nao comercial).
+ZIP: BIPNOTA_MVP_V50_7_SC_CORRIGIDO.zip
+Release/tag: v50.7-sc
+Base HISTORICO: v50.6-SC/56 definitivo ZIP 0458da43...f397 preservado.
+
+Rodada de versionamento sincronizado 56->57 sobre base definitiva v50.6 HISTORICO, sem reescrever parser/fluxos aprovados. Correcao: identidade de versao unica em codigo/PWA/Android/docs/APK/ZIP/tag/T30/manifesto.
+
+V50.7-SC (24/12/2026) — v50.7-SC | versionCode 57 | com.bipnota.atlas
+Regra de versionamento aplicada: proibido reutilizar v50.6-SC/56;
+esta rodada incrementa sincronizado gradle/AndroidManifest, app.js
+APP_VERSAO/NOVIDADES_VERSAO, service worker/cache, manifest,
+nome do APK (BipNota-v50.7-SC-debug.apk), nome do ZIP
+(BIPNOTA_MVP_V50_7_SC_CORRIGIDO.zip), tag de release
+(v50.7-sc), LEIA_PRIMEIRO/README/manuais/matrizes/T30 e manifesto
+SHA-256 recalculado. T30 FALHA se qualquer ponto divergir ou
+apontar para APK/ZIP da versao anterior. v50.6-SC/56 e anteriores:
+somente HISTORICO.
+Release de auditoria publicado != APK instalado != produto comercial.
+Consulta Secretaria da Fazenda: fluxo ASSISTIDO POR PRINT/MANUAL.
+Sem endpoint oficial validado, consultarSefaz() nao chama rede, nao
+simula sucesso e nao promete consulta automatica; compra PENDENTE
+fora do saldo ate validacao humana + print/lista e soma conferida.
+Origem separada: QR | DOCUMENTO | OCR | CONSUMIDOR | OFICIAL
+(somente comprovado) | PENDENTE | teste sintetico (nunca oficial).
+QR vetorial em PDF: subconjunto suportado (nao renderizador
+universal) — streams plain/FlateDecode, operadores q/Q/cm/g/rg/k/
+re/m/l/c/h/f/f*/B/B*/b/b*/n/S/s, preenchimento escuro poligonal
+exato, primeiro MediaBox; nao suportado: outros filtros, object
+streams, Form XObject Do recursivo, pattern/shading/clipping,
+cs/sc/scn, ExtGState, stroke, glifo, MediaBox por pagina — motivo
+especifico + entrada manual, sem inventar.
+T30: testes-v507/run-t30-jornada.js (consistencia codigo-docs-APK-
+assets-manifesto + ausencia promessa SEFAZ + ler ausente FAIL +
+anti-anterior). Categorias sem misturar:
+A) Unitario/sintetico (Node/DOM simulado; localStorage simulado nao
+   prova persistencia Android real; sintetico nunca oficial);
+B) PWA em navegador real: NAO_EXECUTADO aqui (0 PASS);
+C) Android instalado: BLOCKED_EXTERNAL;
+D) Camera fisica/PDF JPEG no aparelho: BLOCKED_EXTERNAL;
+E) NFC-e real SC: BLOCKED_EXTERNAL;
+F) Consulta fiscal oficial SEF-SC: BLOCKED_EXTERNAL.
+Outros BLOCKED_EXTERNAL: PHP/auth servidor, Cakto PJ, rotacao do
+codigo proprietario. Nucleo Operacional: GO (teste) |
+MVP Controlado: GO | Comercial Completo: NO-GO.

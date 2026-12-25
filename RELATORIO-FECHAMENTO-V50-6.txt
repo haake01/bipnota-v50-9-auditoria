@@ -1,0 +1,87 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA v50.6-SC FECHAMENTO CONSOLIDADO 24/12/2026
+versionName v50.6-SC | versionCode 56 | com.bipnota.atlas
+MVP Controlado: GO | Comercial Completo: NO-GO (dependencia fisica/externa)
+Nada publicado em producao. Bases preservadas: v50.6 ZIP
+9d15ad0d8468eb8f09f530d10f913922d4013842a7e22f4b80ae6b120b3807c1
+e v50.5 ZIP da506236adf83ff34b87e3c65f02ea243804ca39d5d9c8fa3e48a8dc8239426f
+CORRECOES: (1) PDF QR vetorial: renderizacao local/offline da
+pagina (content stream plain/Flate, re/m/l/c/h, f/B, cor g/rg/k,
+CTM cm, q/Q, MediaBox) -> RGBA -> jsQR local -> processador
+central; imagem/texto/multipagina mantidos; ilegivel/sem QR/
+invalido: motivo simples + entrada manual aberta/focada, sem
+inventar. (2) Docs correntes unificados v50.6-SC/56 (LEIA,
+manuais, matrizes, resultados, toolchain); antigos HISTORICO;
+nenhum manual manda APK antigo. (3) Assets Android = PWA.
+TESTES NESTA SESSAO: fechamento T01-T18+T08b 19 PASS/0 FAIL;
+v50.6 12/0/2 BLOCKED; T01-T20 (testes-v47) 19/0/1 BLOCKED
+camera fisica; regressao v50.5 9 PASS/1 FAIL assert versao
+antiga esperado/1 BLOCKED; Java contrato 26 PASS no build.
+JORNADA: PDF vetorial sintetico -> chave -> pendente salvo ->
+fechar/reabrir -> DANFE sintetico 38,88 -> historico/detalhes
+-> CSV conferido nao oficial -> backup validar/restaurar PASS.
+APK debug recompilado do fonte (build-manual.sh JDK17+SDK34),
+apksigner v2+v3 Verifies, permissoes INTERNET+CAMERA.
+Instalado/executado/Samsung: NAO PROVADO.
+BLOCKED_EXTERNAL: QR NFC-e real SC ausente; Samsung fisico/
+camera; consulta oficial SEF-SC (Cloudflare humano/certificado
+contabilista); PHP/auth servidor; Cakto PJ; rotacao codigo
+proprietario; PDF JPEG/DCT no aparelho (createImageBitmap).
+CORRECAO CIRURGICA DOCUMENTAL (mesma v50.6-SC/56, sem V50.7):
+- QR vetorial PDF = subconjunto suportado, NAO renderizador
+  universal; suportados vs nao suportados em LEIA_PRIMEIRO.md.
+- T18 real: consistencia automatica APP_VERSAO x LEIA x README x
+  manual x matrizes x APK/assets (versionCode 56/v50.6-SC).
+- Evidencias: A) Sintetico/Unitario 19 PASS TESTE AUTOMATIZADO
+  SINTETICO (Node/DOM simulado; localStorage simulado nao prova
+  Android real); B) Navegador real 0 PASS; C) Android/Camera
+  BLOCKED_EXTERNAL; D) NFC-e/SEF-SC real BLOCKED_EXTERNAL.
+
+Categorias de evidencia (6, sem misturar) — v50.6-SC | versionCode 56 | com.bipnota.atlas
+A) Unitario/sintetico: T01-T18+T08b 19 PASS (rodada anterior, nao
+   repetidos) + complemento C01-C14 (testes-complemento-v506/),
+   Node/DOM simulado; sintetico nunca oficial; localStorage
+   simulado nao prova persistencia Android real.
+B) PWA em navegador real: NAO_EXECUTADO nesta entrega (0 PASS;
+   sem navegador real neste ambiente). Parser vetorial resolveu
+   transformacoes incl. rotacao 45 e skew com preenchimento
+   poligonal exato; renderizador PDF maduro alternativo nao foi
+   necessario nem instalado.
+C) Android instalado: BLOCKED_EXTERNAL (APK instalado/executado
+   no Samsung, JPEG/DCTDecode no aparelho).
+D) Camera fisica: BLOCKED_EXTERNAL (camera fisica Samsung).
+E) NFC-e real: BLOCKED_EXTERNAL (NFC-e real de SC ausente).
+F) Consulta fiscal oficial: BLOCKED_EXTERNAL (SEF-SC; fluxo
+   assistido, sem burlar Cloudflare/certificado contabilista).
+Outros BLOCKED_EXTERNAL: PHP/auth servidor, Cakto PJ, rotacao
+do codigo proprietario. MVP Controlado: GO | Comercial: NO-GO.
+
+ORDEM UNICA V50.6 (24/12/2026) — v50.6-SC | versionCode 56 | com.bipnota.atlas
+Consulta Secretaria da Fazenda: fluxo ASSISTIDO. Sem endpoint oficial
+validado, consultarSefaz() nao chama rede, nao simula sucesso e nao
+promete consulta automatica; compra fica PENDENTE fora do saldo ate
+validacao humana + print/lista compartilhada e soma conferida.
+Origem separada: QR | DOCUMENTO | OCR | CONSUMIDOR | OFICIAL
+(somente comprovado) | PENDENTE | teste sintetico (nunca oficial).
+T30: testes-ordem-unica-v506/run-t30-jornada.js (consistencia
+codigo-docs-APK-assets + ausencia da promessa SEFAZ) + jornada focada.
+Categorias: A) Unitario/sintetico PASS/FAIL no resultado JSON;
+B) PWA navegador real NAO_EXECUTADO aqui (0 PASS);
+C) Android instalado BLOCKED_EXTERNAL; D) Camera fisica/PDF JPEG
+aparelho BLOCKED_EXTERNAL; E) NFC-e real SC + consulta oficial
+SEF-SC BLOCKED_EXTERNAL. Nucleo Operacional/MVP Controlado: GO
+(teste); Comercial Completo: NO-GO (dependencia fisica/externa).
+
+COMANDO DEFINITIVO V50.6 (24/12/2026) — v50.6-SC | versionCode 56 | com.bipnota.atlas
+Release de auditoria publicado != APK instalado != produto comercial.
+APK debug compilado/assinado do fonte; instalacao/camera Samsung BLOCKED_EXTERNAL.
+Retorno SEFAZ: ASSISTIDO POR PRINT/MANUAL (validar caixinhas, print lista/total,
+voltar, enviar print -> OCR -> conferir soma -> pendente ate confirmar; OCR
+falhou -> total manual preservando chave/data/contexto). Sem promessa de
+leitura automatica de pagina externa; sem burlar Cloudflare/CAPTCHA/certificado.
+T30 rigoroso: arquivo obrigatorio ausente ou versao divergente = FAIL explicito
+(ler() nao trata ausente como vazio aprovado; prova negativa executada).
+Categorias: A) Unitario/sintetico; B) PWA navegador real NAO_EXECUTADO aqui;
+C) Android instalado BLOCKED_EXTERNAL; D) Camera fisica/PDF JPEG aparelho
+BLOCKED_EXTERNAL; E) NFC-e real SC + consulta oficial SEF-SC BLOCKED_EXTERNAL.
+Nucleo Operacional/MVP Controlado: GO (teste); Comercial Completo: NO-GO.

@@ -1,0 +1,10 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA v50.6-SC (24/12/2026) - base v50.5-SC preservada
++ PDF QR imagem: listarImagensPdf/decodificarImagemPdf/
+  imagemPdfParaRgba/extrairQrsDePdfBytes em pwa/app/app.js.
+  Limites: PDF ate 15 MB, ate 40 imagens, ate 25 MP/imagem.
++ Consulta assistida explicita; removida promessa automatica.
++ Armazenamento local sem nuvem declarado na tela Seus dados.
++ Versao unica v50.6-SC/vCode 56 (app, SW, manifest, build-config,
+  Gradle, build-manual, APK, docs correntes).
+Historicos v48-v50.5 preservados como historico.

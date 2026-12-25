@@ -1,0 +1,124 @@
+{
+  "versao": "v50.7-SC",
+  "versionCode": 57,
+  "applicationId": "com.bipnota.atlas",
+  "resumo": {
+    "pass": 11,
+    "fail": 0
+  },
+  "evidencias": {
+    "A_unitario_sintetico": {
+      "pass": 11,
+      "fail": 0,
+      "nota": "Node/DOM simulado; localStorage simulado nao prova Android real"
+    },
+    "B_pwa_navegador_real": {
+      "status": "NAO_EXECUTADO",
+      "pass": 0
+    },
+    "C_android_instalado": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "Android instalado Samsung/emulador"
+      ]
+    },
+    "D_camera_fisica": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "Camera fisica",
+        "PDF JPEG/DCTDecode no aparelho"
+      ]
+    },
+    "E_nfce_real": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "NFC-e real SC"
+      ]
+    },
+    "F_consulta_fiscal_oficial": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "consulta oficial SEF-SC"
+      ]
+    }
+  },
+  "testes": [
+    {
+      "id": "OU01",
+      "nome": "QR sintetico -> pendente fora saldo, nao oficial",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "fonte=pendente"
+    },
+    {
+      "id": "OU02",
+      "nome": "consultarSefaz assistida: sem fetch, sem sucesso simulado",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "codigo=consulta-assistida fetches=0->0"
+    },
+    {
+      "id": "OU03",
+      "nome": "DANFE sintetico soma 38,88 fonte teste fora saldo",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "total=38.88 fonte=teste ok=true"
+    },
+    {
+      "id": "OU04",
+      "nome": "Documento assistido fonte=documento, nunca oficial",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "fonte=documento"
+    },
+    {
+      "id": "OU05",
+      "nome": "Origens QR/DOCUMENTO/OCR/CONSUMIDOR/OFICIAL/PENDENTE separadas",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "labels distintos"
+    },
+    {
+      "id": "OU06",
+      "nome": "Fechar/reabrir + historico + detalhes",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "itens=3"
+    },
+    {
+      "id": "OU07",
+      "nome": "CSV aberto nao oficial",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "\"2026-12-24\";\"MERCADO TESTE LTDA\";\"Outros\";\"Pix\";\"38,88\";\"Documento de teste (sintético) —"
+    },
+    {
+      "id": "OU08",
+      "nome": "Backup JSON validar+restaurar",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "validar=true"
+    },
+    {
+      "id": "OU09",
+      "nome": "Print/OCR assistido soma confere fonte=ocr nao oficial",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "total=38.88 fonte=ocr"
+    },
+    {
+      "id": "OU10",
+      "nome": "OCR falhou -> manual preserva chave/data/contexto",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "fonte=consumidor"
+    },
+    {
+      "id": "T30",
+      "nome": "Consistencia codigo-docs-APK + ausencia promessa SEFAZ + ler ausente FAIL",
+      "classificacao": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "v50.7-SC/57/com.bipnota.atlas; assistido print/manual; sem promessa; prova negativa ausente=arquivo obrigatorio ausente: __arquivo_obrigatorio_inexistente__.txt"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "resumo": {
+    "pass": 19,
+    "fail": 1,
+    "blocked": 6
+  },
+  "testes": [
+    {
+      "id": "B01",
+      "nome": "versao v50.2-SC",
+      "status": "FAIL",
+      "ev": "v50.4-SC"
+    },
+    {
+      "id": "B02",
+      "nome": "debug padrao isolado",
+      "status": "PASS",
+      "ev": "debug"
+    },
+    {
+      "id": "B03",
+      "nome": "debug bloqueia escrita sem fetch",
+      "status": "PASS",
+      "ev": "debug_isolado_sem_escrita_producao fetches=0"
+    },
+    {
+      "id": "B04",
+      "nome": "release permite endpoint oficial",
+      "status": "PASS",
+      "ev": "allowlist"
+    },
+    {
+      "id": "B05",
+      "nome": "release recusa host/path estranho",
+      "status": "PASS",
+      "ev": "allowlist"
+    },
+    {
+      "id": "B06",
+      "nome": "config invalida volta debug",
+      "status": "PASS",
+      "ev": "fail-closed"
+    },
+    {
+      "id": "R02",
+      "nome": "fecha processando: recupera pendente sem sumir",
+      "status": "PASS",
+      "ev": "pendente"
+    },
+    {
+      "id": "R03",
+      "nome": "duplicidade chave detectada",
+      "status": "PASS",
+      "ev": "dedup"
+    },
+    {
+      "id": "R04",
+      "nome": "QR invalido nao vira chave",
+      "status": "PASS",
+      "ev": "qr"
+    },
+    {
+      "id": "R11",
+      "nome": "OCR confere soma e marca ocr",
+      "status": "PASS",
+      "ev": "38.88/ocr"
+    },
+    {
+      "id": "R12",
+      "nome": "total divergente nao totaliza",
+      "status": "PASS",
+      "ev": "pendente=true total=0"
+    },
+    {
+      "id": "R15",
+      "nome": "backup corrompido recusado",
+      "status": "PASS",
+      "ev": "validarBackup"
+    },
+    {
+      "id": "R16",
+      "nome": "backup duplicado detectavel na restauracao",
+      "status": "PASS",
+      "ev": "dedup restauracao"
+    },
+    {
+      "id": "R17",
+      "nome": "quota provoca erro tratavel, dado anterior intacto",
+      "status": "PASS",
+      "ev": "QuotaExceededError"
+    },
+    {
+      "id": "R20",
+      "nome": "licenca expirada nao apaga compras",
+      "status": "PASS",
+      "ev": "dados preservados"
+    },
+    {
+      "id": "R24",
+      "nome": "relatorio ignora pendente/incompleto",
+      "status": "PASS",
+      "ev": "confirmadas=1"
+    },
+    {
+      "id": "R01",
+      "nome": "offline: captura pendente preservada sem rede",
+      "status": "PASS",
+      "ev": "sem fetch"
+    },
+    {
+      "id": "B07",
+      "nome": "release contra mock local",
+      "status": "PASS",
+      "ev": "mock, sem producao"
+    },
+    {
+      "id": "R08",
+      "nome": "SEFAZ indisponivel = pendente (mock erro)",
+      "status": "PASS",
+      "ev": "pendente mantida"
+    },
+    {
+      "id": "R09",
+      "nome": "Cloudflare humano nao burlado",
+      "status": "BLOCKED",
+      "ev": "exige validacao humana real/Android"
+    },
+    {
+      "id": "R25",
+      "nome": "isolamento outro usuario servidor",
+      "status": "BLOCKED",
+      "ev": "sem multiusuario servidor; dados locais"
+    },
+    {
+      "id": "F01",
+      "nome": "QR NFC-e real SC",
+      "status": "BLOCKED",
+      "ev": "insumo real ausente"
+    },
+    {
+      "id": "F02",
+      "nome": "Samsung/camera fisica",
+      "status": "BLOCKED",
+      "ev": "aparelho nao disponivel"
+    },
+    {
+      "id": "F03",
+      "nome": "consulta oficial real SEF-SC",
+      "status": "BLOCKED",
+      "ev": "Cloudflare/certificado contabilista"
+    },
+    {
+      "id": "F04",
+      "nome": "PHP real cURL/SimpleXML",
+      "status": "BLOCKED",
+      "ev": "sem binario php no ambiente; testes em testes-php/"
+    },
+    {
+      "id": "A01",
+      "nome": "assets Android identicos PWA",
+      "status": "PASS",
+      "ev": "diff binario"
+    }
+  ]
+}

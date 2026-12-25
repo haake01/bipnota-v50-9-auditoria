@@ -1,0 +1,4 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+V50.2 -> V50.3: parseValor rejeita letras; CSV neutraliza formula com
+espacos; dataValidaISO calendario real; versao unica v50.3-SC/code 53;
+testes-v503 integral (30 ciclos, 100 combinacoes). Sem remocao de funcao.

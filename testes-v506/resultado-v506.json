@@ -1,0 +1,93 @@
+{
+  "resumo": {
+    "pass": 12,
+    "fail": 0,
+    "blocked": 2
+  },
+  "testes": [
+    {
+      "id": "V506-PDF-IMG-FLATE",
+      "nome": "PDF QR imagem cinza Flate -> chave",
+      "status": "PASS",
+      "ev": "imagens=1 origem=pdf-imagem"
+    },
+    {
+      "id": "V506-PDF-IMG-RGB-BAIXA",
+      "nome": "PDF QR imagem RGB baixa resolucao sem filtro",
+      "status": "PASS",
+      "ev": "lado=98"
+    },
+    {
+      "id": "V506-PDF-IMG-1BIT",
+      "nome": "PDF QR imagem 1-bit (linha alinhada)",
+      "status": "PASS",
+      "ev": "lado=294 qrs=1"
+    },
+    {
+      "id": "V506-PDF-PREDICTOR",
+      "nome": "PDF imagem Flate+Predictor PNG",
+      "status": "PASS",
+      "ev": "predictor12"
+    },
+    {
+      "id": "V506-PDF-MULTI",
+      "nome": "PDF varias imagens acha o QR",
+      "status": "PASS",
+      "ev": "imagens=2"
+    },
+    {
+      "id": "V506-PDF-SEMQR",
+      "nome": "PDF sem QR -> vazio",
+      "status": "PASS",
+      "ev": "qrs=0"
+    },
+    {
+      "id": "V506-PDF-INVALIDO",
+      "nome": "PDF invalido -> motivo",
+      "status": "PASS",
+      "ev": "pdf_invalido"
+    },
+    {
+      "id": "V506-PDF-TEXTO",
+      "nome": "PDF texto -> QR (regressao v50.5)",
+      "status": "PASS",
+      "ev": "texto"
+    },
+    {
+      "id": "V506-ASSISTIDA",
+      "nome": "sem promessa consulta automatica",
+      "status": "PASS",
+      "ev": "botao/aviso"
+    },
+    {
+      "id": "V506-LOCAL",
+      "nome": "armazenamento local sem nuvem declarado",
+      "status": "PASS",
+      "ev": "index"
+    },
+    {
+      "id": "V506-JORNADA",
+      "nome": "jornada sintetica persiste, CSV nao oficial, fora saldo",
+      "status": "PASS",
+      "ev": "csv aberto"
+    },
+    {
+      "id": "V506-VERSAO",
+      "nome": "versao unica v50.6-SC",
+      "status": "PASS",
+      "ev": "v50.6-SC"
+    },
+    {
+      "id": "V506-DCT",
+      "nome": "PDF QR JPEG/DCTDecode no aparelho",
+      "status": "BLOCKED",
+      "ev": "codigo usa createImageBitmap do navegador; sem navegador neste ambiente"
+    },
+    {
+      "id": "V506-REAL",
+      "nome": "QR real/Samsung/SEF oficial/PHP",
+      "status": "BLOCKED",
+      "ev": "amostra real ausente; Samsung fisico; Cloudflare/certificado; sem php"
+    }
+  ]
+}

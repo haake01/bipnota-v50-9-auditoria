@@ -1,0 +1,92 @@
+[
+  {
+    "id": "V49-01",
+    "nome": "versao unica v50-SC",
+    "status": "FAIL",
+    "ev": "v50.3-SC"
+  },
+  {
+    "id": "V49-02",
+    "nome": "QR SC parse",
+    "status": "PASS",
+    "ev": "UF42"
+  },
+  {
+    "id": "V49-03",
+    "nome": "OCR itens+total confere totaliza",
+    "status": "PASS",
+    "ev": "38.88/2 itens"
+  },
+  {
+    "id": "V49-04",
+    "nome": "OCR soma divergente nao totaliza",
+    "status": "PASS",
+    "ev": "P14"
+  },
+  {
+    "id": "V49-05",
+    "nome": "OCR chave divergente rejeita",
+    "status": "PASS",
+    "ev": "sem alterar"
+  },
+  {
+    "id": "V49-06",
+    "nome": "OCR total rotulado sem itens guarda itensPendentes",
+    "status": "PASS",
+    "ev": "total confirmado, itens pendentes"
+  },
+  {
+    "id": "V49-07",
+    "nome": "OCR sem total nao inventa",
+    "status": "PASS",
+    "ev": "sem valor"
+  },
+  {
+    "id": "V49-08",
+    "nome": "consultarSefaz somente-leitura + host oficial",
+    "status": "PASS",
+    "ev": "endpoint local"
+  },
+  {
+    "id": "V49-09",
+    "nome": "escrita producao bloqueada",
+    "status": "FAIL",
+    "ev": "debug"
+  },
+  {
+    "id": "V49-10",
+    "nome": "PHP XML desconto/acrescimo integridade",
+    "status": "PASS",
+    "ev": "BT2026-003"
+  },
+  {
+    "id": "V49-11",
+    "nome": "retry online pendentes",
+    "status": "PASS",
+    "ev": "fila"
+  },
+  {
+    "id": "V49-12",
+    "nome": "QR real SC",
+    "status": "BLOCKED",
+    "ev": "insumos-teste/qr-cupom-sc.jpeg AUSENTE"
+  },
+  {
+    "id": "V49-13",
+    "nome": "camera Samsung real",
+    "status": "BLOCKED",
+    "ev": "aparelho fisico nao disponivel neste ambiente"
+  },
+  {
+    "id": "V49-14",
+    "nome": "consulta oficial real produtos/total",
+    "status": "BLOCKED",
+    "ev": "Cloudflare humano + XML exige certificado contabilista vinculado"
+  },
+  {
+    "id": "V49-15",
+    "nome": "PHP real local",
+    "status": "BLOCKED",
+    "ev": "sem binario php no ambiente"
+  }
+]

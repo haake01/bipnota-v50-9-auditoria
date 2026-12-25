@@ -1,0 +1,59 @@
+{
+  "versao": "v50.9-SC",
+  "categoria": "PASS_AUTOMATIZADO navegador Chromium",
+  "resumo": {
+    "pass": 8,
+    "fail": 0
+  },
+  "consoleErros": [],
+  "testes": [
+    {
+      "id": "C08",
+      "nome": "Falha real IDB no SW -> fallback Cache API com URL/metadados/bytes",
+      "status": "PASS",
+      "ev": "{\"status\":0,\"keys\":1,\"meta\":{\"id\":\"share-5e357c87-4c98-4920-996c-9029319f5f8d\",\"url\":\"https://sat.sef.sc.gov.br/nfce/consulta?p=TESTE_URL_PRESERVAR\",\"title\":\"DANFE NFC-e\",\"text\":\"MERCADO TESTE\\r\\nARROZ (Codigo: 1) Total Vl. 24,90\\r\\nFEIJAO (Codigo: 2) Total Vl. 8,49\\r\\nCAFE (Codigo: 3) Total Vl. 5,49\\r\\nDESCONTO 3,88\\r\\nVALOR TOTAL 35,00\",\"nome\":\"print-url.png\",\"mime\":\"image/png\",\"tamanho\":7,\"em\":1798159791598,\"origem\":\"web-share-target\",\"estado\":\"RECEBIDO\",\"tentativas\":0,\"erro\":\"\"},\"bytes\":7,\"scope\":\"http://127.0.0.1:45355/fail/\",\"controller\":\"http://127.0.0.1:45355/fail/sw.js?v=v50.9-SC\",\"regs\":[\"http://127.0.0.1:45355/|http://127.0.0.1:45355/sw.js?v=v50.9-SC\",\"http://127.0.0.1:45355/fail/|http://127.0.0.1:45355/fail/sw.js?v=v50.9-SC\"]}"
+    },
+    {
+      "id": "C09",
+      "nome": "Atualizacao/activate SW: fallback sobrevive, cache estatico antigo removido",
+      "status": "PASS",
+      "ev": "{\"nomes\":[\"bipnota-v50.9-SC\",\"bipnota-share-fallback\"],\"keys\":1,\"url\":\"https://sat.sef.sc.gov.br/nfce/consulta?p=TESTE_URL_PRESERVAR\"}"
+    },
+    {
+      "id": "C10",
+      "nome": "Processar fallback URL+texto: total 35, exclui apos persistir, sem duplicar",
+      "status": "PASS",
+      "ev": "{\"keys\":0,\"compras\":1,\"total\":35,\"pendente\":false,\"fonte\":\"documento\"}"
+    },
+    {
+      "id": "C11",
+      "nome": "Multiplos documentos: sem sobrescrita, erro preserva com URL/estado",
+      "status": "PASS",
+      "ev": "[{\"id\":\"share-multi-2\",\"url\":\"https://exemplo.invalid/dois\",\"title\":\"\",\"text\":\"sem produtos\",\"nome\":\"share-multi-2.png\",\"mime\":\"image/png\",\"tamanho\":3,\"em\":1798159797666,\"origem\":\"teste\",\"estado\":\"RECEBIDO\",\"tentativas\":0,\"erro\":\"\"},{\"id\":\"share-multi-1\",\"url\":\"https://exemplo.invalid/um\",\"title\":\"\",\"text\":\"sem produtos\",\"nome\":\"share-multi-1.png\",\"mime\":\"image/png\",\"tamanho\":3,\"em\":1798159796665,\"origem\":\"teste\",\"estado\":\"ERRO_RECUPERAVEL\",\"tentativas\":1,\"erro\":\"documento_sem_total_confirmado_preservado\"}]"
+    },
+    {
+      "id": "C12",
+      "nome": "OCR PNG navegador fonte=ocr historico/CSV (nao documento)",
+      "status": "PASS",
+      "ev": "ok {\"total\":35,\"fonte\":\"ocr\",\"pendente\":false,\"csvOcr\":true}"
+    },
+    {
+      "id": "C13",
+      "nome": "Reload persiste v50.9 + historico + backup",
+      "status": "PASS",
+      "ev": "{\"compras\":2,\"backup\":true,\"hist\":2,\"versao\":\"v50.9-SC\"}"
+    },
+    {
+      "id": "C14",
+      "nome": "Recuperacao so-URL e URL+texto sem perder metadados",
+      "status": "PASS",
+      "ev": "[{\"id\":\"share-so-url\",\"url\":\"https://exemplo.invalid/so-url\",\"text\":\"\",\"file\":false},{\"id\":\"share-url-texto\",\"url\":\"https://exemplo.invalid/com-texto\",\"text\":\"ola\",\"file\":false}]"
+    },
+    {
+      "id": "C15",
+      "nome": "Console sem erros",
+      "status": "PASS",
+      "ev": "0 erros"
+    }
+  ]
+}

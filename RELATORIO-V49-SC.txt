@@ -1,0 +1,32 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BipNota MVP v49-SC — candidata local, NAO PUBLICADA, NAO APROVADA PARA VENDA
+Base v48-SC preservada intacta (ZIP SHA-256 37386fcd596fb0f40327fbf393a557b096a555b5f658e6d822cbfc32976eb237). Trabalho em copia isolada v49-sc-trabalho. Producao/Hostinger/DNS nao alterados.
+
+CORRECOES IMPLEMENTADAS
+1. Versao unica v49-SC (app/sw/index/manifest/APK versionCode 49).
+2. OCR legitimo automatico da imagem JA capturada/selecionada quando a consulta oficial SEF-SC bloqueia/indisponivel: aplicarOcrNaCompra/tentarOcrImagemCapturada. Nao pede cupom inteiro como fluxo normal, nao exige print/digitacao. Totaliza somente com total rotulado independente e, havendo itens, soma conferindo (P14). Chave OCR divergente/invalida rejeita sem alterar. Foto so do QR sem valor legivel nao inventa: segue pendente com diagnostico.
+3. Imagem de galeria sem QR legivel mas com chave SC + itens/total conferindo no OCR registra sem digitar, com dedup por chave.
+4. QR offline com total: busca itens na SEF e, se nao vier, OCR da imagem capturada.
+5. consultarSefaz: somente-leitura ao endpoint local, exige chave SC valida e URL https .gov.br antes do fetch; escrita producao (licenca/avaliacao/indicacao) segue bloqueada no debug.
+6. Backend PHP: parser XML autorizado agora considera desconto (vDesc) e acrescimo (vOutro) na integridade soma-desconto+acrescimo=total. cURL/JSON/sessao/timeout/allowlist oficial preservados.
+7. Retry pendentes ao voltar conexao/abrir app preservado e testado estaticamente; fila/offline/backup/P14/P29/P31/dedup preservados (T08/T10/T11/T12/T15/T16/T17 PASS).
+8. APK debug compilado com assets v49-SC identicos a pwa/app, assinatura v2+v3 verificada, com.bipnota.atlas versionCode 49. Debug isolado, nao distribuir como producao.
+
+CONSULTA FISCAL SC — VERDADE
+QR online SC carrega chave 44 digitos, nao a lista de produtos. Consulta publica DANFE exige validacao humana Cloudflare (nao burlada). Download/distribuicao XML SEF-SC (BT 2026-003) exige certificado digital de contabilista vinculado ao CNPJ/CPF emitente/destinatario; consumidor generico nao tem esse acesso automatico autorizado. Sem esse requisito, produtos/total reais via fonte oficial NAO PROVADOS e nao simulados. Alternativas legitimas implementadas: Android WebView com validacao manual do usuario, OCR da imagem ja capturada com conferencia, pendencia preservada com retry.
+
+TESTES
+T01-T20: 19 PASS / 0 FAIL / 1 BLOCKED (T07 camera fisica Samsung).
+Especificos V49-01..15: 11 PASS / 0 FAIL / 4 BLOCKED (QR real ausente; camera Samsung; consulta oficial real sem requisito; PHP real sem binario).
+Java contrato Android: 26 PASS.
+Fixtures nao sao prova de consulta real.
+
+PENDENCIAS REAIS
+- QR real insumos-teste/qr-cupom-sc.jpeg AUSENTE: fornecer para teste decodificacao real.
+- Samsung fisico: camera/permissao/QR/instalacao/APK nao provados.
+- SEF-SC real produtos/total: certificado contabilista vinculado OU validacao humana Android.
+- PHP real: executar em servidor com PHP+cURL (instrucoes) e testar consulta.
+- Rotacao codigo proprietario servidor (v46) continua fora deste escopo/nao executada.
+- Publicacao/venda: bloqueadas ate prova aparelho+SEF e autorizacao expressa.
+
+CRITERIO FINAL: fluxo QR->produtos/total oficiais automatico NAO APROVADO sem prova real. v49 melhora tudo tecnicamente possivel sem burlar nem simular.

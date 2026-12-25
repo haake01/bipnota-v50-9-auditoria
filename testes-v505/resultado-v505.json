@@ -1,0 +1,75 @@
+{
+  "resumo": {
+    "pass": 9,
+    "fail": 1,
+    "blocked": 1
+  },
+  "testes": [
+    {
+      "id": "V505-MANUAL-URL",
+      "nome": "texto colado URL -> processador central",
+      "status": "PASS",
+      "ev": "manual"
+    },
+    {
+      "id": "V505-MANUAL-CHAVE",
+      "nome": "chave44 colada -> processador central",
+      "status": "PASS",
+      "ev": "chave"
+    },
+    {
+      "id": "V505-PDF",
+      "nome": "PDF texto -> QR extraido",
+      "status": "PASS",
+      "ev": "pdf nao oficial"
+    },
+    {
+      "id": "V505-INV",
+      "nome": "entrada invalida nao inventa",
+      "status": "PASS",
+      "ev": "null"
+    },
+    {
+      "id": "V505-SINT",
+      "nome": "sintetico fonte=teste total 38,88",
+      "status": "PASS",
+      "ev": "teste"
+    },
+    {
+      "id": "V505-SALDO",
+      "nome": "teste fora do saldo confirmado",
+      "status": "PASS",
+      "ev": "Documento de teste (sintético) — não oficial"
+    },
+    {
+      "id": "V505-CSV",
+      "nome": "CSV sintetico NAO oficial",
+      "status": "PASS",
+      "ev": "jornada-v505.csv"
+    },
+    {
+      "id": "V505-PERSIST",
+      "nome": "reabrir recupera teste identico",
+      "status": "PASS",
+      "ev": "persist"
+    },
+    {
+      "id": "V505-SEFAZ-GENERICO",
+      "nome": "origem sefaz generica NAO vira oficial",
+      "status": "PASS",
+      "ev": "consumidor"
+    },
+    {
+      "id": "V505-VERSAO",
+      "nome": "versao unica v50.5-SC",
+      "status": "FAIL",
+      "ev": "v50.6-SC"
+    },
+    {
+      "id": "V505-REAL",
+      "nome": "QR real/Samsung/SEF oficial/PHP",
+      "status": "BLOCKED",
+      "ev": "amostra real ausente; Samsung fisico; Cloudflare/certificado; sem php"
+    }
+  ]
+}

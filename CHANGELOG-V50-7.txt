@@ -1,0 +1,5 @@
+BIPNOTA v50.7-SC (24/12/2026) - base v50.6-SC/56 HISTORICO preservada
++ Versionamento sincronizado v50.7-SC/versionCode 57/com.bipnota.atlas em gradle, app.js, SW/cache, manifest, APK, ZIP, tag, docs, T30, manifesto.
++ T30 anti-anterior: falha se apontar APK/ZIP v50.6 ou divergir.
+
+Fluxo SEFAZ assistido por print/manual mantido. v50.7-SC | versionCode 57 | com.bipnota.atlas

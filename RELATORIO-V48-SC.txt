@@ -1,0 +1,16 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BipNota v48-SC — candidata local, NAO PUBLICADA, NAO APROVADA PARA VENDA
+Base v47-atlas-local intacta. Escopo SC UF42.
+
+CORRECOES EXECUTADAS
+A app.js: consultarSefaz() nao chama mais bloquearEscritaProducao(); consulta fiscal somente-leitura ao endpoint local fixo consulta-sefaz.php, enviando {url,chave}; chave nao-SC rejeitada antes do fetch. Licenca/licencas/avaliacao/indicacao continuam bloqueadas no debug. aplicarDanfeNaCompra rejeita chave divergente/invalida sem totalizar. Versao v48-SC em app/sw/index/manifest.
+B consulta-sefaz.php: valida chave SC UF42 mod65/55 DV; exige cURL; JSON; sessao/cookies; timeout; integridade soma x total e chave antes de ok; parser XML NFC-e autorizado (parseXmlNfce); modo distribuicao-xml sem XML autorizado retorna requer-certificado-contabilista-vinculado.
+C/Fonte oficial: SEF-SC BT 2026-003 Servico de Distribuicao NFC-e e pagina Web service para Download de NFCe: download XML para CNPJ/CPF informado, requisitante identificado por certificado digital e vinculado ao CNPJ/CPF; servico para contabilistas, testes ate lancamento definitivo 01-01-2027. Consulta publica DANFE exige validacao humana Cloudflare (nao burlada).
+D Automacao sem usuario: implementada ate o limite autorizado. Sem certificado de contabilista vinculado ao emitente/destinatario, nao existe acesso oficial automatico ao XML de cupom de consumidor generico. Nao simulado.
+F Integridade P14/P29/P31 preservados (T08/T10/T11 PASS); duplicidade T12; backup T15/T16; offline T17.
+G QR real: insumos-teste/qr-cupom-sc.jpeg AUSENTE no workspace — BLOCKED, nao inventado.
+H Testes: T01-T20 19 PASS/0 FAIL/1 BLOCKED (T07 camera fisica). Especificos S01-S11: 9 PASS/0 FAIL/2 BLOCKED (QR real ausente; consulta oficial real sem requisito).
+CRITERIO: fluxo principal NAO APROVADO. Requisito necessario: certificado digital de contabilista vinculado (BT 2026-003) OU validacao humana na consulta publica/Android WebView, OU QR real + autorizacao. Sem isso, produtos/total reais NAO PROVADOS.
+Fontes: https://www.sef.sc.gov.br/servicos/web-service-para-download-de-nfce ; https://www.sef.sc.gov.br/saiba-mais/web-service-para-download-de-nfce
+
+PHP real local: BLOCKED — sem binario php neste ambiente e apt travado; sintaxe nao executada. Testar com php -S conforme instrucoes.

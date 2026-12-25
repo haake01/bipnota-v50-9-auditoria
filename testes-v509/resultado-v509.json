@@ -1,0 +1,83 @@
+{
+  "versao": "v50.9-SC",
+  "versionCode": 59,
+  "applicationId": "com.bipnota.atlas",
+  "resumo": {
+    "pass": 10,
+    "fail": 0,
+    "blocked": 0
+  },
+  "testes": [
+    {
+      "id": "A01",
+      "categoria": "PASS_SINTETICO",
+      "nome": "SW activate allowlist, fallback nunca apagavel",
+      "status": "PASS",
+      "ev": "allowlist"
+    },
+    {
+      "id": "A02",
+      "categoria": "PASS_SINTETICO",
+      "nome": "Fallback meta integral id/url/title/text/nome/mime/tamanho/em/origem/estado/tentativas/erro",
+      "status": "PASS",
+      "ev": "meta"
+    },
+    {
+      "id": "A03",
+      "categoria": "PASS_SINTETICO",
+      "nome": "27 UFs DV valido extracao+roteamento assistido",
+      "status": "PASS",
+      "ev": "27/27 11RO 12AC 13AM 14RR 15PA 16AP 17TO 21MA 22PI 23CE 24RN 25PB 26PE 27AL 28SE 29BA 31MG 32ES 33RJ 35SP 41PR 42SC 43RS 50MS 51MT 52GO 53DF"
+    },
+    {
+      "id": "A04",
+      "categoria": "PASS_SINTETICO",
+      "nome": "SC homologada, SP tabela nao validada aparelho",
+      "status": "PASS",
+      "ev": "homologada MVP SC | suportada por tabela / não validada em aparelho real"
+    },
+    {
+      "id": "A05",
+      "categoria": "PASS_SINTETICO",
+      "nome": "OCR fonte=ocr historico/CSV rotulo OCR",
+      "status": "PASS",
+      "ev": "ocr csvOCR=true"
+    },
+    {
+      "id": "A06",
+      "categoria": "PASS_SINTETICO",
+      "nome": "OCR divergente pendente fora saldo fonte=ocr",
+      "status": "PASS",
+      "ev": "pendente=true"
+    },
+    {
+      "id": "B-PNG",
+      "categoria": "PASS_AUTOMATIZADO",
+      "nome": "OCR bytes PNG gabarito 35,00 fonte=ocr",
+      "status": "PASS",
+      "ev": "bytes=83440 conf=92 total=35 fonte=ocr"
+    },
+    {
+      "id": "B-JPG",
+      "categoria": "PASS_AUTOMATIZADO",
+      "nome": "OCR bytes JPG gabarito 35,00 fonte=ocr",
+      "status": "PASS",
+      "ev": "bytes=145679 conf=91 total=35 fonte=ocr"
+    },
+    {
+      "id": "T30",
+      "categoria": "PASS_AUTOMATIZADO",
+      "nome": "T30 v50.9/59 APK aapt/apksigner assets manifesto anti-anterior",
+      "status": "PASS",
+      "ev": "package: name='com.bipnota.atlas' versionCode='59' versionName='v50.9-SC' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'"
+    },
+    {
+      "id": "T30-NEG",
+      "categoria": "PASS_AUTOMATIZADO",
+      "nome": "Negativos deliberados FAIL como esperado (5)",
+      "status": "PASS",
+      "ev": "versionCode errado=FAIL-detectado; asset divergente=FAIL-detectado; fallback apagavel prefixo=FAIL-detectado; URL some=FAIL-detectado; OCR viraria documento detectavel=FAIL-detectado"
+    }
+  ],
+  "ufs": "27/27"
+}

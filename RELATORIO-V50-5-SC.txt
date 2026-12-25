@@ -1,0 +1,24 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50.5-SC — SUPER COMANDO FINAL (24/12/2026)
+Base V50.4 preservada (ZIP adba56d2...e459). Nada em producao. Debug isolado.
+A. APK: contradicao resolvida. Toolchain local ~/workspace/toolchains
+   (JDK17+SDK34); build-manual.sh recompilou APK do fonte entregue:
+   com.bipnota.atlas vCode55 vName v50.5-SC, apksigner v2+v3, assets=PWA.
+   Instalado/camera Samsung: NAO PROVADO (sem device/emulador).
+B. CSV sintetico: nova fonte 'teste'; origem teste/sintetico/fixture nunca
+   oficial; 'sefaz' generico nao vira oficial (so sefaz-oficial/
+   xml-autorizado/consulta-oficial). Rotulo CSV/historico: "Documento de
+   teste (sintetico) — nao oficial"; teste fora do saldo confirmado.
+C. Versao unica v50.5-SC/55 em app, SW, manifest, build-config, Gradle,
+   build-manual, APK, LEIA e instrucoes. Historicos antigos preservados.
+D. QR multi-entrada, processador central unico: camera/galeria (existentes)
+   + NOVO importar PDF (texto/Flate via DecompressionStream) + colar URL/
+   chave44. Manual/PDF so decodifica chave, NAO e consulta oficial,
+   registro nasce pendente, duplicidade barrada.
+TESTES: V50.5 10 PASS/0 FAIL/1 BLOCKED (manual URL/chave, PDF, invalido,
+sintetico fora saldo, CSV nao-oficial conferido, persistencia, versao).
+T01-T20 19/0/1. Java contrato 26 PASS. Regressao V50.3/V50.4: unico FAIL
+= assert versao antiga pos-bump.
+BLOCKED: QR real SC, Samsung fisico, SEF-SC oficial (Cloudflare humano/
+certificado contabilista), PHP real, auth servidor, rotacao codigo, Cakto PJ.
+CLASSIFICACAO: MVP TESTAVEL. Comercial NO-GO.

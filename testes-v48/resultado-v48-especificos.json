@@ -1,0 +1,68 @@
+[
+  {
+    "id": "S01",
+    "nome": "QR SC parse UF42",
+    "status": "PASS",
+    "ev": "42261212345678000195650010000012341000012347"
+  },
+  {
+    "id": "S02",
+    "nome": "chave nao-SC rejeitada",
+    "status": "PASS",
+    "ev": "UF35"
+  },
+  {
+    "id": "S03",
+    "nome": "consultarSefaz sem bloquearEscritaProducao",
+    "status": "PASS",
+    "ev": "endpoint local somente-leitura"
+  },
+  {
+    "id": "S04",
+    "nome": "escrita producao segue bloqueada",
+    "status": "FAIL",
+    "ev": "licenca/licencas/avaliacao/indicacao"
+  },
+  {
+    "id": "S05",
+    "nome": "chave divergente nao totaliza",
+    "status": "PASS",
+    "ev": "pendente preservado"
+  },
+  {
+    "id": "S06",
+    "nome": "soma=total totaliza",
+    "status": "PASS",
+    "ev": "38.88"
+  },
+  {
+    "id": "S07",
+    "nome": "soma divergente pendente",
+    "status": "PASS",
+    "ev": "P14"
+  },
+  {
+    "id": "S08",
+    "nome": "PHP cURL/JSON/XML/requisito certificado",
+    "status": "PASS",
+    "ev": "consulta-sefaz.php"
+  },
+  {
+    "id": "S09",
+    "nome": "QR real insumos-teste/qr-cupom-sc.jpeg",
+    "status": "BLOCKED",
+    "ev": "arquivo AUSENTE no workspace"
+  },
+  {
+    "id": "S10",
+    "nome": "consulta oficial real produtos/total",
+    "status": "BLOCKED",
+    "ev": "Cloudflare consulta publica + download XML exige certificado contabilista vinculado; sem requisito, BLOCKED"
+  },
+  {
+    "id": "S11",
+    "nome": "timeout preserva pendente",
+    "status": "PASS",
+    "ev": "codigo"
+  }
+]

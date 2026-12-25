@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.bipnota.atlas'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.bipnota.atlas'
+        minSdk 26
+        targetSdk 34
+        versionCode 59
+        versionName 'v50.9-SC'
+    }
+    buildTypes { release { minifyEnabled false } debug { } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // Sem Kotlin: Java puro p/ menos dependência.
+}
+dependencies {
+    // WebKit só se necessário p/ WebViewAssetLoader; protótipo usa file:///android_asset/
+    // implementation 'androidx.webkit:webkit:1.11.0'
+}

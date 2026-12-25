@@ -1,0 +1,2 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+V50.2-SC vs V50.1: ver RELATORIO-V50-2-SC.txt

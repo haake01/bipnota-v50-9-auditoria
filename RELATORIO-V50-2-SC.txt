@@ -1,0 +1,11 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50.2-SC — ORDEM MAXIMA — RELATORIO CONSOLIDADO 2026-12-24
+VEREDITO: NO-GO LIBERACAO COMERCIAL / NAO PUBLICADO / SEM PRODUCAO. Debug isolado mantido.
+Base unica: v50-1-sc-trabalho; checkpoint ZIP V50.1 sha256 2774650c02f9c75ddf69018eb9eafda713472f8ed7263cb84fa276d08cf72dc4 preservado.
+Versao reconciliada: v50.2-SC, versionCode 52, com.bipnota.atlas, min26 target34.
+CORRIGIDO: codigo proprietario removido README PWA+Android (comprometido, rotacao servidor pendente); CSV formula-injection; parseValor negativo/ambiguo; perfil membros corrompido normalizado titular+4; IDs duplicados recuperados sem apagar; versao/cache/build unicos; assets PWA=Android.
+ARQUITETURA: local por aparelho (localStorage/IndexedDB), titular+4 no mesmo aparelho. NAO multiusuario servidor, nao anunciar sincronizacao/isolamento servidor.
+TESTES EXECUTADOS: T01-T20 19P/0F/1B; V49 11P/0F/4B; V50 33P/0F/5B; V50.1/B-R 20P/0F/6B; V50.2 5P/0F/2B; Java contrato 26P. APK debug v2+v3 Verifies.
+BLOCKED: QR NFC-e real SC ausente; Samsung/camera; consulta oficial SEF-SC (Cloudflare humano/certificado contabilista); PHP real aguardando instalacao apt (ver log); auth/licenca servidor; rotacao codigo; Cakto PJ; atualizacao sobre instalacao anterior.
+FAIL: nenhum nos testes finais. NOT RUN: jornada fisica, producao, multiusuario servidor.
+LIBERACAO: somente QR real+Samsung+SEF-SC legitimo+PHP/auth provados+autorizacao expressa Kleber.

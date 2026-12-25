@@ -1,0 +1,9 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+V50.4-SC (base V50.3-SC preservada, ZIP 4158a74d...1364)
+- P3 corrigido: fonteDados='pendente' com pendente=false reconciliado
+  para 'consumidor' em normalizarCompra, completarTotalPendente,
+  aplicarEdicaoCompra e salvamento manual; rotulo/CSV consistentes.
+  Fonte oficial/OCR preservada; pendente=true fora do saldo.
+- Versao unica v50.4-SC / versionCode 54 / com.bipnota.atlas.
+- Testes-v504: jornada QR sintetico identificado -> DANFE fixture ->
+  salvar -> reabrir -> historico -> CSV conferido. 13 PASS/0 FAIL/4 BLOCKED.

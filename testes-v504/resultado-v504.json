@@ -1,0 +1,111 @@
+{
+  "resumo": {
+    "pass": 12,
+    "fail": 1,
+    "blocked": 4
+  },
+  "testes": [
+    {
+      "id": "V504-P3a",
+      "nome": "legado confirmado fonte pendente->consumidor",
+      "status": "PASS",
+      "ev": "consumidor"
+    },
+    {
+      "id": "V504-P3b",
+      "nome": "pendente=true mantem fonte pendente fora saldo",
+      "status": "PASS",
+      "ev": "pendente"
+    },
+    {
+      "id": "V504-P3c",
+      "nome": "completarTotal reconcilia fonte",
+      "status": "PASS",
+      "ev": "consumidor"
+    },
+    {
+      "id": "V504-P3d",
+      "nome": "edicao confirmada reconcilia fonte",
+      "status": "PASS",
+      "ev": "consumidor"
+    },
+    {
+      "id": "V504-P3e",
+      "nome": "fonte ocr/oficial preservada",
+      "status": "PASS",
+      "ev": "preservadas"
+    },
+    {
+      "id": "V504-QR",
+      "nome": "QR SC sintetico decodificado chave44 UF42",
+      "status": "PASS",
+      "ev": "42261212345678000195650010000012341000012347"
+    },
+    {
+      "id": "V504-DANFE",
+      "nome": "DANFE fixture itens 24,90+8,49+5,49=38,88",
+      "status": "PASS",
+      "ev": "[{\"nome\":\"ARROZ 5KG\",\"valor\":24.9},{\"nome\":\"FEIJAO 1KG\",\"valor\":8.49},{\"nome\":\"LEITE 1L\",\"valor\":5.49}]"
+    },
+    {
+      "id": "V504-PERSIST",
+      "nome": "fechar/reabrir recupera compra identica",
+      "status": "PASS",
+      "ev": "MERCADO TESTE LTDA"
+    },
+    {
+      "id": "V504-CSV",
+      "nome": "CSV gerado aberto e conferido",
+      "status": "PASS",
+      "ev": "jornada-v504.csv"
+    },
+    {
+      "id": "V504-DUP",
+      "nome": "duplicidade mesma chave detectada",
+      "status": "PASS",
+      "ev": "detectada"
+    },
+    {
+      "id": "V504-QR-INV",
+      "nome": "QR invalido nao inventa",
+      "status": "PASS",
+      "ev": "null"
+    },
+    {
+      "id": "V504-VERSAO",
+      "nome": "versao unica v50.4-SC",
+      "status": "FAIL",
+      "ev": "v50.6-SC"
+    },
+    {
+      "id": "V504-DEBUG",
+      "nome": "debug bloqueia escrita producao",
+      "status": "PASS",
+      "ev": "DEBUG_ISOLADO"
+    },
+    {
+      "id": "V504-QR-REAL",
+      "nome": "QR NFC-e real SC",
+      "status": "BLOCKED",
+      "ev": "amostra real ausente; sintetico nao e prova real"
+    },
+    {
+      "id": "V504-SAMSUNG",
+      "nome": "APK instalado/camera Samsung",
+      "status": "BLOCKED",
+      "ev": "sem adb/emulador/dispositivo no ambiente"
+    },
+    {
+      "id": "V504-SEF",
+      "nome": "consulta oficial SEF-SC",
+      "status": "BLOCKED",
+      "ev": "Cloudflare humano/certificado contabilista vinculado"
+    },
+    {
+      "id": "V504-PHP",
+      "nome": "PHP real cURL/SimpleXML",
+      "status": "BLOCKED",
+      "ev": "sem binario php no ambiente"
+    }
+  ]
+}

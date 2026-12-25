@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b7a3e">
+<title>BipNota — MVP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg?v=v50.9-SC" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=v50.9-SC">
+<style>@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){#cartaoInstalar,#cartaoInstalarCadastro,#btnInstalar{display:none!important}}</style>
+<script>window.__promptInstalar=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__promptInstalar=e;});window.addEventListener('appinstalled',function(){try{localStorage.setItem('bipnota_app_instalado','1')}catch(_){}});</script>
+<link rel="stylesheet" href="styles.css?v=v50.9-SC">
+<script>/* ATLAS: registro SW inline minimo (antes do app.js) */
+window.__bipnotaSwEstado='pendente';window.__bipnotaSwRegistrado=false;
+if('serviceWorker' in navigator){window.__bipnotaSwRegistrado=true;
+navigator.serviceWorker.register('sw.js?v=v50.9-SC',{updateViaCache:'none'})
+.then(function(r){window.__bipnotaSwEstado='registrado';if(r&&r.update)r.update().catch(function(){});})
+.catch(function(){window.__bipnotaSwEstado='falhou';});}
+else window.__bipnotaSwEstado='nao suportado';</script>
+</head>
+<body>
+<header class="topo">
+  <button type="button" id="btnLogoTopo" class="btn-logo-topo" aria-label="BipNota: entrar ou instalar"><img src="icon.svg?v=v50.9-SC" alt="BipNota" class="logo"></button>
+    <p id="seloVersaoHome" class="selo-versao">Versão v50.9-SC</p>
+  <div>
+    <h1>BipNota</h1>
+    <p>Bipou, guardou, economizou!</p>
+  </div>
+</header>
+
+<main>
+  <!-- CADASTRAMENTO (primeira abertura após instalar, sem cadastro) -->
+  <section id="view-cadastro" class="view">
+    <div class="tela-instalar" id="cartaoInstalarCadastro">
+      <h2 class="titulo-instalar">Instalação do BipNota</h2>
+      <p id="seloVersaoInstalar" class="selo-versao">Versão v50.9-SC</p>
+      <button type="button" id="btnIconeInstalarCadastro" class="btn-icone-instalar" aria-label="Iniciar o BipNota"><img src="icon-512.png?v=v50.9-SC" alt="BipNota" class="icone-instalar"></button>
+      <button class="btn grande btn-amarelo" id="btnInstalarAndroidCadastro" type="button">📱 BAIXAR NO ANDROID</button>
+      <button class="btn grande btn-amarelo" id="btnInstalarIphoneCadastro" type="button">🍎 BAIXAR NO IPHONE</button>
+      <button class="btn grande btn-verde-entrar" id="btnEntrarBipNota" type="button">▶ Entrar no BipNota</button>
+      <div id="passosIphoneCadastro" class="oculto" role="status"></div>
+      <p id="statusInstalarCadastro" class="suave" role="status"></p>
+    </div>
+    <div class="cartao" id="cartaoCadastroInicial">
+      <h2>🎉 Parabéns! Bem-vindo(a) ao BipNota!</h2>
+      <button class="btn grande" id="btnBoasVindas" type="button">▶ Ouvir as boas-vindas</button>
+      <p id="textoBoasVindas" style="font-size:1.25rem;line-height:1.5" role="status"></p>
+      <p id="proximoPassoCadastro"><strong>Próximo passo: preencha o cadastro abaixo e depois pode começar a usar.</strong></p>
+      <form id="formCadastroInicial">
+        <label id="cadastroNomeWrap">Seu nome <input id="cadastroNome" required autocomplete="name" placeholder="Nome completo"></label>
+        <p class="suave"><strong>Quem mais vai registrar compras com você?</strong> Nomeie até 4 pessoas abaixo do seu nome. Se deixar em branco, fica só você, titular. Pode mudar depois em Família.</p>
+        <label>Pessoa 2 (opcional) <input id="cadastroMembro0" autocomplete="off" placeholder="Nome da pessoa 2"></label>
+        <label>Pessoa 3 (opcional) <input id="cadastroMembro1" autocomplete="off" placeholder="Nome da pessoa 3"></label>
+        <label>Pessoa 4 (opcional) <input id="cadastroMembro2" autocomplete="off" placeholder="Nome da pessoa 4"></label>
+        <label>Pessoa 5 (opcional) <input id="cadastroMembro3" autocomplete="off" placeholder="Nome da pessoa 5"></label>
+        <label id="cadastroWhatsAppWrap">Seu WhatsApp (com DDD) <input id="cadastroWhatsApp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="Ex.: 47 99999-9999"></label>
+        <label>Seu e-mail <input id="cadastroEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+        <label>Tipo de acesso
+          <select id="cadastroTipo">
+            <option value="convite">🎁 Convite do Kleber — 30 dias grátis</option>
+            <option value="influencer">📣 Influencer — tenho código BIP-INF</option>
+            <option value="fundador">🏆 Fundador Pioneiro — já comprei (2 anos)</option>
+            <option value="presente">🎁 Presente — tenho código de presente</option>
+            <option value="dono">👑 Dono / proprietário — tenho o código</option>
+          </select>
+        </label>
+        <p id="cadastroAjudaTipo" class="suave" role="status"></p>
+        <label id="cadastroCodigoWrap" class="oculto">Código
+          <input id="cadastroCodigo" autocapitalize="characters" autocomplete="off" placeholder="Digite seu código">
+        </label>
+        <label id="cadastroCpfWrap" class="oculto">Seu CPF (registro da licença de fundador)
+          <input id="cadastroCpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00">
+        </label>
+        <button class="btn grande" id="btnConcluirCadastro" type="submit">✅ Concluir cadastro e entrar</button>
+        <p id="statusCadastroInicial" class="suave" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- INÍCIO -->
+  <section id="view-inicio" class="view ativa">
+    <div id="bannerConexao" class="banner-conexao oculto" role="status"></div>
+    <div id="bannerValidade" class="banner-validade oculto" role="alert"></div>
+    <div class="cartao oculto" id="cartaoConvite30">
+      <h2>🎁 Convite do Kleber: 30 dias de BipNota</h2>
+      <p>Olá! O <strong>Kleber</strong> te convidou para usar o <strong>BipNota por 30 dias</strong>, sem pagar nada neste período. Fotografe o cupom da compra e o BipNota organiza os gastos da família, sem anotar item por item.</p>
+      <p><strong>Passo 1:</strong> instale no celular. <strong>Passo 2:</strong> preencha nome, WhatsApp e e-mail e toque em ativar. Pronto: 30 dias a partir de hoje, com aviso escrito e sonoro 3, 2 e 1 dia antes de terminar.</p>
+      <button class="btn grande btn-amarelo" id="btnInstalarAndroidConvite" type="button">📱 BAIXAR NO ANDROID</button>
+      <button class="btn grande btn-amarelo" id="btnInstalarIphoneConvite" type="button">🍎 BAIXAR NO IPHONE</button>
+      <div id="passosIphoneConvite" class="oculto" role="status"></div>
+      <p id="statusConvite30" class="suave" role="status"></p>
+      <form id="formConvite30">
+        <label>Seu nome <input id="conviteNome" required autocomplete="name"></label>
+        <label>Seu WhatsApp (com DDD) <input id="conviteWhatsApp" type="tel" required inputmode="tel" placeholder="Ex.: 47 99999-9999"></label>
+        <label>Seu e-mail <input id="conviteEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+        <button class="btn grande" type="submit">✅ Ativar meus 30 dias</button>
+      </form>
+      <div id="conviteAtivado"></div>
+    </div>
+    <div class="cartao cartao-pendentes oculto" id="cartaoPendentes">
+      <h2>⏳ Cupons aguardando a Fazenda</h2>
+      <p class="suave">Eles já estão guardados. Toque em <strong>Abrir a Secretaria da Fazenda</strong>, valide e compartilhe os produtos de volta para o BipNota totalizar.</p>
+      <div id="listaPendentes"></div>
+    </div>
+    <div class="cartao destaque">
+      <p class="rotulo">Total do mês</p>
+      <p class="valorzao" id="totalMes">R$ 0,00</p>
+      <p id="saldoDetalhe" class="saldo-detalhe" role="status"></p>
+      <p id="totalPendente" class="suave" role="status"></p>
+      <p id="resumoMes" class="suave"></p>
+    </div>
+    <div class="cartao" id="cartaoDiagnostico">
+      <h2>Diagnóstico</h2>
+      <p class="suave">Versão: <strong id="diagVersao">v50.9-SC</strong><br>
+      Service worker: <strong id="diagSw">verificando…</strong><br>
+      Fila: <strong id="diagPendentes">0 pendente(s), 0 na fila</strong><br>
+      Último erro: <strong id="diagUltimoErro">nenhum</strong></p>
+    </div>
+    <div class="acoes-rapidas">
+      <button class="btn grande" id="btnFotoRapido" type="button">📷 Fotografar QR Code do cupom</button>
+      <button class="btn grande secundario" id="btnGaleriaRapido" type="button">🖼️ Escolher foto da galeria</button>
+
+      <p class="dica" style="font-size:1.15rem"><strong>Fotografe SÓ o QR Code da Fazenda, bem de perto, ocupando a tela.</strong> Não precisa fotografar o cupom inteiro. O BipNota guarda e abre a consulta da Secretaria da Fazenda para você validar e trazer os produtos.</p>
+      <button class="btn secundario" id="btnOuvirInstrucaoQr" type="button">🔊 Ouvir a instrução</button>
+      <p id="statusFila" class="suave oculto" role="status"></p>
+      <button class="btn grande secundario" id="btnVozRapido" type="button">🎙️ Falar com o BipNota</button>
+      <div class="linha2"><input id="inputGastoTexto" placeholder="Ou digite: gastei 50 no mercado no Pix" autocomplete="off"><button class="btn secundario" id="btnGastoTexto" type="button">Guardar gasto</button></div>
+      <button class="btn grande secundario" id="btnTransferenciaRapido" type="button">🔁 Transferência de titularidade</button>
+      <button class="btn grande secundario" id="btnPresenteRapido" type="button">🎁 Presente de Natal</button>
+      <button class="btn grande secundario" id="btnEncomendaRapido" type="button">📦 Registrar encomenda (Shopee / Mercado Livre)</button>
+      <button class="btn grande secundario" id="btnIndiqueRapido" type="button">🎁 Indique e Ganhe — 5 clientes = 1 mês grátis</button>
+    </div>
+    <div class="acoes-rapidas">
+      <button class="btn secundario" id="btnLicencaRapido" type="button">🔑 Ativar licença influencer</button>
+      <button class="btn secundario" id="btnAvaliarRapido" type="button">⭐ Avaliar o BipNota</button>
+    </div>
+    <p class="dica">Diga <strong>“fotografar”</strong> para abrir a câmera, ou
+      <strong>“gastei 50 reais no mercado no Pix”</strong> para registrar sem cupom.</p>
+    <div class="cartao">
+      <h2>Categorias do mês</h2>
+      <div id="categoriasMes"></div>
+    </div>
+    <div class="cartao">
+      <h2>Últimas compras</h2>
+      <div id="ultimasCompras"></div>
+    </div>
+  </section>
+
+  <!-- REGISTRAR -->
+  <section id="view-registrar" class="view">
+    <div class="cartao">
+      <h2>Registrar compra</h2>
+      <div class="acoes-rapidas">
+        <button class="btn" id="btnFoto" type="button">📷 Fotografar QR Code do cupom</button>
+        <button class="btn secundario" id="btnGaleria" type="button">🖼️ Escolher da galeria</button>
+        <button class="btn secundario" id="btnVozGasto" type="button">🎙️ Gasto por voz</button>
+      </div>
+      <input type="file" id="inputFoto" accept="image/*" capture="environment" class="oculto">
+      <input type="file" id="inputGaleria" accept="image/*" class="oculto">
+      <input type="file" id="inputPrintSefaz" accept="image/*" multiple class="oculto">
+      <div class="acoes-rapidas">
+        <button class="btn secundario" id="btnImportarPdf" type="button">📄 Importar PDF da nota</button>
+      </div>
+      <input type="file" id="inputPdf" accept="application/pdf,.pdf" class="oculto">
+      <label>Ou cole o endereço do QR Code / chave de 44 dígitos
+        <textarea id="inputQrManual" rows="2" placeholder="Cole aqui o endereço do QR Code ou a chave"></textarea>
+      </label>
+      <button class="btn secundario" id="btnQrManual" type="button">Usar QR colado</button>
+      <p class="dica">Importar PDF ou colar o QR só lê a chave; não é consulta oficial à Fazenda.</p>
+      <img id="previaFoto" class="previa oculto" alt="Foto do cupom">
+      <p id="statusOcr" class="suave" role="status"></p>
+      <p class="dica"><strong>Fotografe SÓ o QR Code da Fazenda, bem de perto.</strong> Não precisa fotografar o cupom inteiro. Depois valide na Secretaria da Fazenda e compartilhe os produtos de volta para o BipNota.</p>
+      <div id="alertaGerencial" class="oculto" role="alert">
+        <p id="alertaGerencialTexto"></p>
+        <button class="btn secundario" id="btnContinuarGerencial" type="button">Entendi — conferir e guardar</button>
+        <button class="btn secundario" id="btnRefotografar" type="button">📷 Refotografar QR Code fiscal</button>
+      </div>
+      <p id="statusPartes" class="suave" role="status"></p>
+
+      <p id="statusVoz" class="suave" role="status"></p>
+
+      <form id="formCompra">
+        <label>Quem comprou
+          <select id="fUsuario"></select>
+        </label>
+        <label>Loja / estabelecimento
+          <input id="fLoja" required placeholder="Ex.: Mercado, farmácia, feira…">
+        </label>
+        <div class="linha2">
+          <label>Data
+            <input id="fData" type="date" required>
+          </label>
+          <label>Total (R$)
+            <input id="fTotal" type="number" step="0.01" min="0" required placeholder="0,00">
+          </label>
+        </div>
+        <div class="linha2">
+          <label>Pagamento
+            <select id="fPagamento">
+              <option>Pix</option><option>Cartão de crédito</option>
+              <option>Cartão de débito</option><option>Dinheiro</option>
+              <option>Boleto</option><option>Outro</option>
+            </select>
+          </label>
+          <label>Categoria
+            <select id="fCategoria">
+              <option>Mercado</option><option>Farmácia</option><option>Feira</option>
+              <option>Restaurante</option><option>Transporte</option><option>Casa</option>
+              <option>Saúde</option><option>Lazer</option><option>Outros</option>
+            </select>
+          </label>
+        </div>
+        <label>Itens (um por linha: nome — valor)
+          <textarea id="fItens" rows="4" placeholder="Arroz 5kg — 24,90&#10;Leite — 5,49"></textarea>
+        </label>
+        <button class="btn grande" id="btnGuardarCompra" type="submit">Guardar compra</button>
+        <button class="btn secundario grande oculto" id="btnCancelarEdicao" type="button">Cancelar edição (não altera nada)</button>
+        <p class="suave">Confira os dados antes de guardar. A leitura automática do cupom,
+          quando disponível no aparelho, é só uma ajuda — a revisão é sua.</p>
+      </form>
+    </div>
+
+    <div class="cartao" id="cartaoEncomenda">
+      <h2>📦 Encomenda recebida (Shopee, Mercado Livre…)</h2>
+      <p class="suave">A etiqueta da embalagem identifica a <strong>entrega</strong> (código de rastreio/pedido), mas normalmente <strong>não traz o produto nem o preço</strong>. Fotografe a etiqueta ou a nota que veio na caixa e complete produto e valor — pode falar por voz.</p>
+      <label class="btn secundario" style="display:block;text-align:center">📷 Fotografar etiqueta / nota da caixa
+        <input type="file" id="inputEtiqueta" accept="image/*" capture="environment" class="oculto"></label>
+      <p id="statusEncomenda" class="suave" role="status"></p>
+      <form id="formEncomenda">
+        <label>Loja <select id="encLoja"><option>Shopee</option><option>Mercado Livre</option><option>Amazon</option><option>AliExpress</option><option>Outra loja online</option></select></label>
+        <label>Produto <input id="encProduto" placeholder="Ex.: fone de ouvido"></label>
+        <label>Pedido / rastreio (opcional) <input id="encPedido" placeholder="Código da etiqueta"></label>
+        <div class="linha2">
+          <label>Valor (R$) <input id="encValor" type="number" step="0.01" min="0" required placeholder="0,00"></label>
+          <label>Pagamento <select id="encPagamento"><option>Pix</option><option>Cartão de crédito</option><option>Boleto</option><option>Outro</option></select></label>
+        </div>
+        <button class="btn grande" type="submit">Guardar encomenda</button>
+      </form>
+    </div>
+    <div class="cartao">
+      <h2>Conversar com o BipNota</h2>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="formChat" class="linha-chat">
+        <input id="inputChat" placeholder="Pergunte: quanto gastei este mês?" autocomplete="off">
+        <button class="btn secundario" id="btnVozChat" type="button" aria-label="Falar">🎙️</button>
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+      <p class="dica">Exemplos: “total do mês”, “maior gasto”, “quanto no mercado”,
+        “gastos por pessoa”, “fotografar”.</p>
+    </div>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section id="view-historico" class="view">
+    <div class="cartao">
+      <h2>Histórico</h2>
+      <div class="linha2">
+        <label>Mês <input type="month" id="filtroMes"></label>
+        <label>Buscar <input id="filtroBusca" placeholder="loja, item, pessoa…"></label>
+      </div>
+      <div class="linha2">
+        <label>Categoria
+          <select id="filtroCategoria">
+            <option value="">Todas</option><option>Mercado</option><option>Farmácia</option>
+            <option>Feira</option><option>Restaurante</option><option>Transporte</option>
+            <option>Casa</option><option>Saúde</option><option>Lazer</option><option>Outros</option>
+          </select>
+        </label>
+        <label>Pagamento
+          <select id="filtroPagamento">
+            <option value="">Todos</option><option>Pix</option><option>Cartão de crédito</option>
+            <option>Cartão de débito</option><option>Dinheiro</option><option>Boleto</option><option>Outro</option>
+          </select>
+        </label>
+      </div>
+      <label>Status
+        <select id="filtroStatus">
+          <option value="">Todos</option>
+          <option value="confirmadas">Confirmadas (no saldo)</option>
+          <option value="pendentes">Pendentes (fora do saldo)</option>
+          <option value="gerencial">Documento gerencial/não fiscal</option>
+          <option value="duplicado">Duplicadas (fora do saldo)</option>
+        </select>
+      </label>
+      <p class="suave" id="resumoHistorico"></p>
+      <div id="listaHistorico"></div>
+    </div>
+  </section>
+
+  <!-- RELATÓRIOS -->
+  <section id="view-relatorios" class="view">
+    <div class="cartao">
+      <h2>Relatórios do mês</h2>
+      <label>Mês <input type="month" id="mesRelatorio"></label>
+      <p class="valorzao" id="totalRelatorio">R$ 0,00</p>
+      <p class="suave" id="notaRelatorio" role="status"></p>
+    </div>
+    <div class="cartao"><h2>Por estabelecimento</h2><div id="relLoja"></div></div>
+    <div class="cartao"><h2>Por itens</h2><div id="relItens"></div></div>
+    <div class="cartao"><h2>Por pessoa</h2><div id="relUsuario"></div></div>
+    <div class="cartao"><h2>Por categoria</h2><div id="relCategoria"></div></div>
+    <div class="cartao"><h2>Por pagamento</h2><div id="relPagamento"></div></div>
+  </section>
+
+  <!-- FAMÍLIA -->
+  <section id="view-familia" class="view">
+    <div class="cartao">
+      <h2>Titular + 4 pessoas</h2>
+      <p class="suave">Você e até quatro pessoas podem registrar compras juntos
+        e o BipNota consolida.</p>
+      <form id="formFamilia">
+        <label>Titular <input id="titular" required></label>
+        <label>Pessoa 2 <input id="membro0"></label>
+        <label>Pessoa 3 <input id="membro1"></label>
+        <label>Pessoa 4 <input id="membro2"></label>
+        <label>Pessoa 5 <input id="membro3"></label>
+        <label>Data da compra / ativação
+          <input id="dataAtivacao" type="date" required>
+        </label>
+        <button class="btn" type="submit">Salvar família</button>
+      </form>
+    </div>
+
+    <div class="cartao" id="cartaoTransferencia">
+      <h2>Transferência de titularidade</h2>
+      <p id="statusTransferencia" class="suave"></p>
+      <p class="suave">Você, titular atual identificado no sistema, informa os dados
+        do novo titular e aperta Transferir. Ele recebe um link (WhatsApp/e-mail),
+        confirma o cadastro dele e <strong>só então</strong> a licença passa para ele.
+        Sem confirmação, nada muda.</p>
+      <form id="formTransferencia">
+        <label>Nome do novo titular <input id="novoTitular" required autocomplete="name"></label>
+        <label>CPF do novo titular <input id="novoTitularCpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>WhatsApp do novo titular (com DDD) <input id="novoTitularWhatsApp" type="tel" required inputmode="tel" placeholder="Ex.: 47 99999-9999"></label>
+        <label>E-mail do novo titular <input id="novoTitularEmail" type="email" required autocomplete="email" placeholder="novo@email.com"></label>
+        <button class="btn secundario" id="btnTransferir" type="submit">Transferir titularidade</button>
+      </form>
+      <p class="suave">Permitida uma única vez, somente até 30 dias após a
+        compra/ativação. Depois desse prazo, fica travada.</p>
+      <div id="registroTransferencia"></div>
+    </div>
+
+    <div class="cartao oculto" id="cartaoConfirmarTransferencia">
+      <h2>✅ Confirmar meu cadastro de titular</h2>
+      <p class="suave">Você foi indicado(a) como novo(a) titular de uma licença BipNota.
+        Confira seus dados e confirme: a licença passa para você e o titular anterior perde o acesso.</p>
+      <p id="statusConfirmarTransferencia" class="suave" role="status"></p>
+      <form id="formConfirmarTransferencia">
+        <label>Seu nome completo <input id="confirmarNome" required autocomplete="name"></label>
+        <label>Seu CPF <input id="confirmarCpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>Seu WhatsApp (com DDD) <input id="confirmarWhatsApp" type="tel" required inputmode="tel"></label>
+        <label>Seu e-mail <input id="confirmarEmail" type="email" required autocomplete="email"></label>
+        <button class="btn grande" type="submit">Confirmar cadastro e receber a licença</button>
+      </form>
+    </div>
+
+    <div class="cartao">
+      <h2>🪪 Minha licença registrada</h2>
+      <p id="statusLicencaRegistrada" class="suave" role="status"></p>
+      <form id="formRegistroLicenca">
+        <label>Seu nome completo <input id="registroNome" autocomplete="name"></label>
+        <label>Seu CPF <input id="registroCpf" inputmode="numeric" placeholder="000.000.000-00"></label>
+        <label>Seu WhatsApp (com DDD) <input id="registroWhatsApp" type="tel" inputmode="tel"></label>
+        <label>Seu e-mail <input id="registroEmail" type="email" autocomplete="email"></label>
+        <button class="btn grande" type="submit">Registrar minha licença no sistema</button>
+      </form>
+      <p class="suave">O registro gera seu identificador de licença (BIP-LIC) e de titular
+        (BIP-TIT). O CPF fica guardado mascarado, nunca aparece completo em listagem.</p>
+    </div>
+
+    <div class="cartao">
+      <h2>🎄 Ativar meu presente</h2>
+      <p class="suave">Recebeu o BipNota de presente? Preencha seus dados aqui,
+        no seu celular, para ativar e ficar como titular.
+        <strong>A ativação só libera a partir de 25 de dezembro (Natal).</strong>
+        Antes disso o botão fica travado.</p>
+      <p id="statusAtivacaoPresente" class="suave" role="status"></p>
+      <form id="formAtivacaoPresente">
+        <label>Seu nome completo <input id="ativacaoNome" required autocomplete="name" placeholder="Nome de quem recebeu o presente"></label>
+        <label>WhatsApp (com DDD) <input id="ativacaoWhatsApp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ex.: 47 99999-9999"></label>
+        <label>E-mail <input id="ativacaoEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+        <label>Código do presente <input id="ativacaoCodigo" required autocapitalize="characters" autocomplete="off" placeholder="BIP-XXXX-XXXX"></label>
+        <label class="aceite">
+          <input id="ativacaoAceite" type="checkbox" required>
+          <span>Li e aceito os Termos de Uso e a Política de Privacidade do BipNota.</span>
+        </label>
+        <button class="btn grande" id="btnAtivarPresente" type="submit">Ativar meu BipNota</button>
+      </form>
+      <p class="suave">Ao ativar, você fica registrado como titular neste aparelho.
+        A transferência de titularidade continua possível uma única vez,
+        até 30 dias após a ativação.</p>
+      <div id="registroAtivacaoPresente"></div>
+    </div>
+
+    <div class="cartao" id="cartaoPresenteNatal">
+      <h2>🎁 Presente de Natal — presentear alguém</h2>
+      <p class="suave">Comprou para dar de presente? Registre quem vai receber.
+        A ativação começa somente no dia 25 de dezembro (Natal). A transferência de titularidade para o presenteado pode ser feita
+        uma única vez, até 30 dias após a compra/ativação.</p>
+      <button class="btn grande" id="btnPresentear" type="button">Presentear alguém</button>
+      <form id="formPresente" class="oculto">
+        <label>Seu nome (quem dá o presente) <input id="presenteDeQuem" required></label>
+        <label>Nome do presenteado <input id="presenteadoNome" required></label>
+        <label>Contato (opcional — WhatsApp ou e-mail) <input id="presenteadoContato"></label>
+        <label>Mensagem (opcional) <input id="presenteMensagem" placeholder="Ex.: Feliz aniversário!"></label>
+        <button class="btn" type="submit">Gerar cartão presente</button>
+      </form>
+      <div id="listaPresentes"></div>
+    </div>
+
+    <div class="cartao">
+      <h2>🔑 Meu acesso e validade</h2>
+      <p id="statusAcesso" class="suave" role="status"></p>
+      <form id="formAcesso">
+        <label>Código de ativação (se você recebeu um)
+          <input id="acessoCodigo" autocapitalize="characters" autocomplete="off" placeholder="Digite seu código">
+        </label>
+        <button class="btn grande" type="submit">Ativar com código</button>
+      </form>
+      <button class="btn secundario grande" id="btnAcessoComum" type="button">Ativar acesso de 30 dias</button>
+      <p class="suave">Influencer cadastrado: use o formulário de licença abaixo, com seu código BIP-INF e o e-mail do cadastro (licença gratuita até 31/01/2027). Acesso comum: 30 dias a partir da ativação. Você recebe aviso escrito e sonoro 3, 2 e 1 dia antes de expirar.</p>
+    </div>
+
+    <div class="cartao">
+      <h2>Licença de influencer</h2>
+      <p class="suave">Só para influencers cadastrados e confirmados.
+        Licença gratuita até <strong>31/01/2027</strong>, validada no servidor,
+        1 ativação por pessoa. Com 4 vendas geradas por você, vira
+        assinatura de 1 ano.</p>
+      <p id="statusLicenca" class="suave" role="status"></p>
+      <form id="formLicenca">
+        <label>Seu código <input id="licencaCodigo" required autocapitalize="characters" autocomplete="off" placeholder="BIP-INF-01"></label>
+        <label>E-mail do cadastro <input id="licencaEmail" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+        <button class="btn grande" type="submit">Ativar / validar licença</button>
+      </form>
+    </div>
+
+    <div class="cartao" id="cartaoIndique">
+      <h2>🎁 Indique e Ganhe</h2>
+      <p class="suave">Indique possíveis clientes. <strong>A cada 5 indicados que virarem clientes, você ganha 1 mês grátis.</strong> Vale para todas as versões.</p>
+      <p id="resumoIndicacoes" class="suave" role="status"></p>
+      <form id="formIndique">
+        <label>Nome do indicado <input id="indNome" required autocomplete="off" placeholder="Nome da pessoa"></label>
+        <label>WhatsApp do indicado (com DDD) <input id="indWhatsApp" type="tel" required inputmode="tel" placeholder="Ex.: 47 99999-9999"></label>
+        <button class="btn grande" type="submit">Registrar indicação</button>
+        <p id="statusIndique" class="suave" role="status"></p>
+      </form>
+      <div id="listaIndicacoes"></div>
+    </div>
+    <div class="cartao" id="cartaoAlertaLoja">
+      <h2>🔔 Lembrete de cupom fiscal</h2>
+      <p class="suave">Experimental: com sua permissão de localização e o BipNota aberto, ele avisa <strong>“lembre-se de solicitar e fotografar seu cupom fiscal”</strong> quando você para de se mover, no máximo 1 vez a cada 2 horas. Ele não identifica a loja sozinho e gasta um pouco de bateria.</p>
+      <label class="aceite"><input id="chkAlertaLoja" type="checkbox"> <span>Ligar o lembrete de cupom</span></label>
+      <p id="statusAlertaLoja" class="suave" role="status"></p>
+    </div>
+    <div class="cartao">
+      <h2>Seus dados</h2>
+      <p class="suave">Neste MVP os dados ficam guardados <strong>só neste aparelho/navegador</strong>:
+        <strong>não há sincronização em nuvem</strong> nem entre aparelhos (titular e as 4 pessoas usam este mesmo aparelho).
+        Para trocar de celular, exporte o backup aqui e importe no outro. Exporte o backup para não perder nada.</p>
+      <p class="suave"><strong>⚠️ Backup:</strong> o arquivo JSON contém as miniaturas E as fotos ORIGINAIS de cupom guardadas neste aparelho (com manifesto e hash) — guarde em lugar seguro e não compartilhe. O <strong>segredo da licença não é exportado</strong>; importar pede confirmação antes de substituir os dados deste aparelho.</p>
+      <div class="acoes-rapidas">
+        <button class="btn secundario" id="btnExportar" type="button">Exportar backup (JSON)</button>
+        <button class="btn secundario" id="btnExportarCsv" type="button">Exportar relatório (CSV)</button>
+        <button class="btn secundario" id="btnImportar" type="button">Importar backup</button>
+        <button class="btn secundario" id="btnExemplo" type="button">Carregar exemplos</button>
+      </div>
+      <input type="file" id="inputImportar" accept="application/json" class="oculto">
+      <p id="statusDados" class="suave" role="status"></p>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÃO ANTES DE EXPIRAR (v14) -->
+  <section id="view-avaliacao" class="view">
+    <div class="cartao" id="cartaoAvaliacao">
+      <h2>⭐ Como foi sua experiência com o BipNota?</h2>
+      <button class="btn grande" id="btnAudioAvaliacao" type="button">▶ Ouvir o convite</button>
+      <p id="textoAudioAvaliacao" style="font-size:1.25rem;line-height:1.5" role="status"></p>
+      <form id="formAvaliacao">
+        <p class="pergunta-avaliacao">1. Que nota você dá para o BipNota?</p>
+        <div class="estrelas" id="estrelasAvaliacao" role="radiogroup" aria-label="Nota de 1 a 5 estrelas">
+          <button type="button" data-nota="1" aria-label="1 estrela">☆</button><button type="button" data-nota="2" aria-label="2 estrelas">☆</button><button type="button" data-nota="3" aria-label="3 estrelas">☆</button><button type="button" data-nota="4" aria-label="4 estrelas">☆</button><button type="button" data-nota="5" aria-label="5 estrelas">☆</button>
+        </div>
+        <p class="pergunta-avaliacao">2. O que você mais gostou? <span class="suave">(toque nos itens)</span></p>
+        <div class="opcoes-avaliacao" data-grupo="gostou">
+          <button type="button">📷 Fotografar o cupom sem digitar</button><button type="button">🎙️ Falar o gasto por voz</button><button type="button">💰 Ver o total do mês</button><button type="button">🗂️ Organizar por categoria</button><button type="button">👨‍👩‍👧 Titular + 4 pessoas</button><button type="button">😊 Facilidade de usar</button>
+        </div>
+        <label>Quer contar mais? <span class="suave">(opcional)</span><input id="avalGostouLivre" maxlength="200" placeholder="O que mais gostou, em poucas palavras"></label>
+        <p class="pergunta-avaliacao">3. O que mais incomodou ou atrapalhou?</p>
+        <div class="opcoes-avaliacao" data-grupo="incomodou">
+          <button type="button">🐢 Demora para abrir</button><button type="button">🤔 Difícil de entender</button><button type="button">🧾 Errou a leitura do cupom</button><button type="button">🎙️ A voz não entendeu</button><button type="button">🧩 Faltou alguma função</button><button type="button">✅ Nada incomodou</button>
+        </div>
+        <label>Quer contar mais? <span class="suave">(opcional)</span><input id="avalIncomodouLivre" maxlength="200" placeholder="O que atrapalhou, em poucas palavras"></label>
+        <p class="pergunta-avaliacao">4. O que você melhoraria no BipNota?</p>
+        <label><span class="suave">Sua ideia, em poucas palavras (opcional)</span><input id="avalMelhoria" maxlength="300" placeholder="Ex.: botão maior, relatório mais simples…"></label>
+        <p class="pergunta-avaliacao">5. Você indicaria o BipNota para um amigo ou familiar?</p>
+        <div class="opcoes-avaliacao unica" data-grupo="indicaria">
+          <button type="button">👍 Sim, indicaria</button><button type="button">🤷 Talvez</button><button type="button">👎 Não indicaria</button>
+        </div>
+        <p class="pergunta-avaliacao">6. Algum comentário final?</p>
+        <label><span class="suave">Opcional</span><textarea id="avalComentario" rows="3" maxlength="500" placeholder="Escreva aqui o que quiser nos contar"></textarea></label>
+        <button class="btn grande" type="submit">✅ Enviar minha avaliação</button>
+        <button class="btn secundario grande" id="btnAvaliacaoDepois" type="button" style="margin-top:10px">Responder depois</button>
+        <p id="statusAvaliacao" class="suave" role="status"></p>
+      </form>
+      <div id="avaliacaoObrigado" class="oculto">
+        <p style="font-size:1.3rem;line-height:1.5"><strong>Muito obrigado pela sua avaliação! 💚</strong><br>Sua opinião ajuda a melhorar o BipNota para você e para sua família.</p>
+        <p style="font-size:1.15rem;line-height:1.5">Para continuar usando sem interrupção quando seu acesso terminar, garanta já a sua licença:</p>
+        <a class="btn grande" href="https://www.bipnota.com/#fundadores" target="_blank" rel="noopener" style="display:block">💚 Quero minha licença anual</a>
+        <button class="btn secundario grande" id="btnAvaliacaoVoltar" type="button" style="margin-top:10px">Voltar ao início</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="abas" aria-label="Navegação">
+  <button data-view="inicio" class="ativa" type="button">🏠<span>Início</span></button>
+  <button data-view="registrar" type="button">➕<span>Registrar</span></button>
+  <button data-view="historico" type="button">🧾<span>Histórico</span></button>
+  <button data-view="relatorios" type="button">📊<span>Relatórios</span></button>
+  <button data-view="familia" type="button">👨‍👩‍👧<span>Família</span></button>
+</nav>
+
+<div id="telaExpirado" class="tela-expirado oculto" role="alertdialog" aria-labelledby="tituloExpirado">
+  <div class="tela-expirado-caixa">
+    <h2 id="tituloExpirado">⏰ Seu acesso ao BipNota expirou</h2>
+    <p id="textoExpirado"></p>
+    <p><strong>Seus dados NÃO foram apagados.</strong> Eles continuam guardados neste celular.</p>
+    <p>Para continuar usando, renove/ative um novo acesso:</p>
+    <p class="texto-assinar-definitiva">Quando a versão definitiva for lançada oficialmente, assine por aqui para continuar sem interrupção.</p>
+    <a class="btn grande btn-assinar-definitiva" href="https://www.bipnota.com/#fundadores" target="_blank" rel="noopener">Assinar a versão definitiva</a>
+    <button class="btn secundario grande" id="btnExpiradoAtivar" type="button">Tenho um código / sou influencer</button>
+    <button class="btn secundario grande" id="btnExpiradoExportar" type="button">Exportar meu backup (JSON)</button>
+  </div>
+</div>
+<div id="avisoAtualizacao" class="tela-atualizacao oculto" role="dialog" aria-modal="true" aria-labelledby="avisoAtualizacaoTitulo">
+  <div class="tela-atualizacao-caixa">
+    <p class="tela-atualizacao-icone" aria-hidden="true">🎉</p>
+    <h2 id="avisoAtualizacaoTitulo">Atualização instalada</h2>
+    <p id="avisoAtualizacaoNovidades" class="tela-atualizacao-novidades"></p>
+    <p class="tela-atualizacao-nota">Seu cadastro e suas compras continuam guardados.</p>
+    <button class="btn grande" id="btnAvisoAtualizacaoEntendi" type="button">Entendi</button>
+  </div>
+</div>
+<div id="telaInstalado" class="tela-instalado oculto" role="dialog" aria-modal="true" aria-labelledby="telaInstaladoTitulo">
+  <div class="tela-instalado-caixa">
+    <button type="button" id="btnIconeInstalado" class="btn-icone-instalado" aria-label="Iniciar o BipNota"><img src="icon-512.png?v=v50.9-SC" alt="Ícone do BipNota" class="tela-instalado-icone"></button>
+    <h2 id="telaInstaladoTitulo">✅ INSTALADO</h2>
+    <p class="tela-instalado-texto"><strong>BipNota instalado neste celular. Clique no botão acima para iniciar o BipNota.</strong></p>
+    <p id="telaInstaladoNota" class="tela-instalado-nota"></p>
+    
+  </div>
+</div>
+<div id="aviso" class="aviso oculto" role="status"></div>
+<script src="build-config.js?v=v50.9-SC"></script>
+<script src="app.js?v=v50.9-SC"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "versao": "v50.8-SC",
+  "categoria": "C navegador real Chromium headless-shell",
+  "resumo": {
+    "pass": 7,
+    "fail": 0
+  },
+  "consoleErros": [],
+  "testes": [
+    {
+      "id": "C01",
+      "nome": "Abrir PWA local v50.8-SC",
+      "status": "PASS",
+      "ev": "APP_VERSAO=v50.8-SC"
+    },
+    {
+      "id": "C02",
+      "nome": "Estado localStorage localizado",
+      "status": "PASS",
+      "ev": "chave=bipnota-mvp-v1"
+    },
+    {
+      "id": "C03",
+      "nome": "ANTI-PERDA navegador: erro OCR preserva documento ERRO_RECUPERAVEL",
+      "status": "PASS",
+      "ev": "{\"estado\":\"ERRO_RECUPERAVEL\",\"erro\":\"sem_produtos_total_ou_sem_pendente_compativel\",\"nome\":\"print.png\",\"temFile\":true}"
+    },
+    {
+      "id": "C04",
+      "nome": "Reprocessar mesmo id: conclui, exclui inbox, 1 compra total 35,00",
+      "status": "PASS",
+      "ev": "{\"rec\":null,\"compras\":1,\"total\":35,\"pendente\":false,\"fonte\":\"documento\"}"
+    },
+    {
+      "id": "C05",
+      "nome": "Importar PNG real -> OCR navegador -> total 35,00 fonte ocr/documento",
+      "status": "PASS",
+      "ev": "total 35,00 via OCR navegador {\"total\":35,\"fonte\":\"documento\",\"pendente\":false,\"itens\":4}"
+    },
+    {
+      "id": "C06",
+      "nome": "Reload persiste + historico + CSV + backup validar",
+      "status": "PASS",
+      "ev": "{\"compras\":2,\"csv35\":true,\"backupOk\":true,\"hist\":2}"
+    },
+    {
+      "id": "C07",
+      "nome": "Console sem erros",
+      "status": "PASS",
+      "ev": "0 erros"
+    }
+  ]
+}

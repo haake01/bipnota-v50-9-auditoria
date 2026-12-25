@@ -1,0 +1,147 @@
+{
+  "versao": "v50.6-SC",
+  "versionCode": 56,
+  "applicationId": "com.bipnota.atlas",
+  "resumo": {
+    "pass": 14,
+    "fail": 0
+  },
+  "categorias": {
+    "A_unitario_sintetico": {
+      "status": "PASS",
+      "pass": 14,
+      "fail": 0,
+      "nota": "Node/DOM simulado; sintetico nunca oficial; localStorage simulado nao prova Android real"
+    },
+    "B_pwa_navegador_real": {
+      "status": "NAO_EXECUTADO",
+      "pass": 0,
+      "nota": "sem navegador real neste ambiente; parser vetorial resolveu transformacoes incl. rot45/skew, renderizador maduro alternativo nao foi necessario nem instalado"
+    },
+    "C_android_instalado": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "APK instalado/executado no Samsung",
+        "JPEG/DCTDecode no aparelho"
+      ]
+    },
+    "D_camera_fisica": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "camera fisica Samsung"
+      ]
+    },
+    "E_nfce_real": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "NFC-e real de SC ausente"
+      ]
+    },
+    "F_consulta_fiscal_oficial": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "consulta oficial SEF-SC; fluxo e assistido, sem burlar Cloudflare/certificado"
+      ]
+    }
+  },
+  "testes": [
+    {
+      "id": "C01",
+      "nome": "PDF vetorial translacao cm",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "origem=pdf-vetorial"
+    },
+    {
+      "id": "C02",
+      "nome": "PDF vetorial escala cm 0.5 e 2",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "0.5/2"
+    },
+    {
+      "id": "C03",
+      "nome": "PDF vetorial rotacao cm 90/180/270",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "90/180/270"
+    },
+    {
+      "id": "C04",
+      "nome": "PDF vetorial cm aninhado q/Q",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "aninhado"
+    },
+    {
+      "id": "C05",
+      "nome": "PDF vetorial poligono m/l/h + cor rg",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "m/l/h rg"
+    },
+    {
+      "id": "C06",
+      "nome": "PDF vetorial inclinacao (skew) cm",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "skew 0.3"
+    },
+    {
+      "id": "C07",
+      "nome": "PDF vetorial rotacao 45 cm (preenchimento poligonal exato)",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "rot45"
+    },
+    {
+      "id": "C08",
+      "nome": "PDF sem QR nao inventa + motivo",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivos=qr_vetorial_nao_legivel_ou_ausente"
+    },
+    {
+      "id": "C09",
+      "nome": "PDF filtro nao suportado LZWDecode: motivo especifico, sem inventar",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivos=filtro_nao_suportado_LZWDecode"
+    },
+    {
+      "id": "C10",
+      "nome": "PDF Form XObject Do nao suportado: motivo especifico, sem inventar",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivos=operador_nao_suportado_Do_form_xobject"
+    },
+    {
+      "id": "C11",
+      "nome": "PDF clipping/pattern/cor cs-scn nao suportado: motivo, sem inventar",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivos=operador_nao_suportado_clipping_shading_cor"
+    },
+    {
+      "id": "C12",
+      "nome": "PDF QR so contorno (stroke): vetorial nao inventa",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivos=qr_vetorial_nao_legivel_ou_ausente"
+    },
+    {
+      "id": "C13",
+      "nome": "PDF invalido nao inventa",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "motivo=pdf_invalido"
+    },
+    {
+      "id": "C14",
+      "nome": "Categorias A-F separadas no LEIA_PRIMEIRO",
+      "categoria": "A) Unitario/sintetico (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "A) Unitario/sintetico | B) PWA em navegador real | C) Android instalado | D) Camera fisica | E) NFC-e real | F) Consulta fiscal oficial"
+    }
+  ]
+}

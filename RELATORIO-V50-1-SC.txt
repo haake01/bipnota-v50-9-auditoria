@@ -1,0 +1,9 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50.2-SC — NAO PUBLICADA, NAO APROVADA PARA VENDA
+Base: v50-sc-trabalho local. Pacote AUDITORIA-INDEPENDENTE-GPT/V50.2 nao localizado no workspace nesta execucao; divergencia registrada, sem inventar conteudo dele. APK antigo segregado em artefatos-originais-nao-atualizados/.
+Build: build-config.js empacotado (debug padrao fail-closed). Release so trocando arquivo no empacotamento (canal release), endpoints oficiais fixos allowlist, sem URL/localStorage. Debug bloqueia escrita antes do fetch (teste B03 fetches=0). Release testado contra mock local/allowlist (B04-B07), nenhuma requisicao real.
+APIs dependentes backend existente: licenca.php, licencas.php, avaliacao.php, indicacoes.php (auth/autorizacao servidor nao provadas aqui).
+Backend: allowlist *.sc.gov.br, redirects revalidados, corpo/resposta 2MB, XXE recusado, SimpleXML/cURL ausencia = erro nomeado. Testes parser em testes-php/teste-parser.php — BLOCKED sem binario PHP.
+Resiliencia: testes-v501 executavel (falha provocada/estado final), nao busca textual. Fisicos/externos BLOCKED.
+APK debug recompilado assets sincronizados, versionCode 52, assinatura v2+v3 verificada. Nao distribuir como producao; atualizacao sobre instalacao anterior NAO PROVADA.
+Pendencias: QR real SC, Samsung, SEF-SC real (Cloudflare humano/XML certificado contabilista), PHP real, rotacao codigo proprietario servidor, autorizacao publicacao/venda.

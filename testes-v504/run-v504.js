@@ -1,0 +1,50 @@
+'use strict';
+/* V50.4: P3 fonte pendente + jornada integral local.
+   QR/DANFE SINTETICOS identificados (fixture); QR real/SEF/Samsung BLOCKED. */
+const fs=require('fs'),path=require('path');
+const {criarAmbiente,criarLocalStorage}=require('../testes-v47/lib/env');
+const F=require('../testes-v47/fixtures');
+const pwa=path.join(__dirname,'../pwa/app');
+let R=[];const t=(id,n,ok,ev)=>R.push({id,nome:n,status:ok===null?'BLOCKED':ok?'PASS':'FAIL',ev:String(ev||'')});
+const ls=criarLocalStorage();
+const a=criarAmbiente(pwa,{localStorage:ls});const api=a.sandbox.BipNotaPuro;
+// P3 casos
+const legado=api.normalizarCompra({id:'leg',loja:'Manual',data:'2026-12-24',total:10,itens:[{nome:'A',valor:10}],pendente:false,fonteDados:'pendente'});
+t('V504-P3a','legado confirmado fonte pendente->consumidor',legado.fonteDados==='consumidor'&&api.compraConfirmada(legado)&&api.rotuloFonteDados(legado)==='Informado por você',legado.fonteDados);
+const pend=api.normalizarCompra({id:'p',loja:'L',data:'2026-12-24',total:10,pendente:true,fonteDados:'pendente'});
+t('V504-P3b','pendente=true mantem fonte pendente fora saldo',pend.fonteDados==='pendente'&&!api.compraConfirmada(pend),pend.fonteDados);
+const comp={id:'c',loja:'L',data:'2026-12-24',total:0,pendente:true,fonteDados:'pendente',itens:[]};
+t('V504-P3c','completarTotal reconcilia fonte',api.completarTotalPendente(comp,'25,50')&&comp.fonteDados==='consumidor'&&api.compraConfirmada(comp),comp.fonteDados);
+const ed=api.aplicarEdicaoCompra({id:'e',loja:'L',data:'2026-12-24',total:10,itens:[{nome:'A',valor:10}],pendente:true,fonteDados:'pendente'},{loja:'L2',total:10,itens:[{nome:'A',valor:10}]});
+t('V504-P3d','edicao confirmada reconcilia fonte',ed.pendente===false&&ed.fonteDados==='consumidor',ed.fonteDados);
+const ocrC=api.normalizarCompra({id:'o',loja:'L',data:'2026-12-24',total:10,pendente:false,fonteDados:'ocr'});
+t('V504-P3e','fonte ocr/oficial preservada',ocrC.fonteDados==='ocr'&&api.normalizarCompra({id:'o2',loja:'L',data:'2026-12-24',total:10,pendente:false,fonteDados:'oficial'}).fonteDados==='oficial','preservadas');
+// Jornada integral: QR URL SC sintetica -> parse -> pendente -> DANFE fixture -> salvar -> reabrir -> historico -> CSV conferido
+const qrUrl='https://sat.sef.sc.gov.br/nfce/consulta?p='+F.CHAVE_FISCAL+'|2|1|1|HASH';
+const qr=api.parseQrNfce(qrUrl);
+t('V504-QR','QR SC sintetico decodificado chave44 UF42',!!qr&&qr.chave===F.CHAVE_FISCAL&&qr.chave.slice(0,2)==='42',qr&&qr.chave);
+let compra=api.normalizarCompra({id:'jornada1',loja:'Aguardando',data:'2026-12-24',total:0,itens:[],pendente:true,fonteDados:'pendente',chaveNfce:qr.chave,consultaSefaz:qr.url,statusCaptura:'fiscal'});
+const dados=api.parseDanfeSefaz(F.danfeFiscal({}));
+const aplicado=api.aplicarDanfeNaCompra(compra,Object.assign({},dados,{chave:F.CHAVE_FISCAL,origem:'sefaz'}));
+compra=api.normalizarCompra(compra);
+t('V504-DANFE','DANFE fixture itens 24,90+8,49+5,49=38,88',aplicado&&compra.total===38.88&&compra.itens.length===3&&api.conferirSomaItens(compra.itens,compra.total).confere,JSON.stringify(compra.itens));
+a.api.estado.compras=[compra];a.api.salvar();
+const b=criarAmbiente(pwa,{localStorage:ls});const api2=b.sandbox.BipNotaPuro;
+const rec=(b.api.estado.compras||[]).find(x=>x.id==='jornada1');
+t('V504-PERSIST','fechar/reabrir recupera compra identica',!!rec&&rec.total===38.88&&rec.chaveNfce===F.CHAVE_FISCAL&&api2.filtrarHistorico([rec],{}).length===1,rec&&rec.loja);
+const csv=api2.gerarCsvCompras([rec]);fs.writeFileSync(path.join(__dirname,'jornada-v504.csv'),csv);
+const csvLido=fs.readFileSync(path.join(__dirname,'jornada-v504.csv'),'utf8');
+t('V504-CSV','CSV gerado aberto e conferido',csvLido.includes('38,88')&&csvLido.includes(F.CHAVE_FISCAL)&&csvLido.includes('"sim"'),'jornada-v504.csv');
+t('V504-DUP','duplicidade mesma chave detectada',!!api.detectarDuplicidade([rec],{id:'novo',chaveNfce:F.CHAVE_FISCAL,total:38.88,data:rec.data,loja:rec.loja}),'detectada');
+t('V504-QR-INV','QR invalido nao inventa',api.parseQrNfce('https://example.com/?p=123')===null&&api.parseQrNfce('')===null,'null');
+t('V504-VERSAO','versao unica v50.4-SC',api.APP_VERSAO==='v50.4-SC',api.APP_VERSAO);
+t('V504-DEBUG','debug bloqueia escrita producao',api.DEBUG_ISOLADO===true,'DEBUG_ISOLADO');
+t('V504-QR-REAL','QR NFC-e real SC',null,'amostra real ausente; sintetico nao e prova real');
+t('V504-SAMSUNG','APK instalado/camera Samsung',null,'sem adb/emulador/dispositivo no ambiente');
+t('V504-SEF','consulta oficial SEF-SC',null,'Cloudflare humano/certificado contabilista vinculado');
+t('V504-PHP','PHP real cURL/SimpleXML',null,'sem binario php no ambiente');
+console.log(R.map(x=>x.id+' '+x.status+' '+x.nome+' — '+x.ev).join('\n'));
+const res={pass:R.filter(x=>x.status==='PASS').length,fail:R.filter(x=>x.status==='FAIL').length,blocked:R.filter(x=>x.status==='BLOCKED').length};
+console.log('TOTAL',JSON.stringify(res));
+fs.writeFileSync(path.join(__dirname,'resultado-v504.json'),JSON.stringify({resumo:res,testes:R},null,2));
+if(res.fail)process.exit(1);

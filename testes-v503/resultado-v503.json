@@ -1,0 +1,107 @@
+{
+  "resumo": {
+    "pass": 11,
+    "fail": 1,
+    "blocked": 4,
+    "ciclos": 30,
+    "combinacoes": 100
+  },
+  "testes": [
+    {
+      "id": "V503-CICLOS",
+      "nome": "30 ciclos jornada salvar/reabrir/historico/CSV",
+      "status": "PASS",
+      "ev": "30/30"
+    },
+    {
+      "id": "V503-COMBOS",
+      "nome": "100 combinacoes valor x fonte x pendente",
+      "status": "PASS",
+      "ev": "100/100"
+    },
+    {
+      "id": "V503-FIX1",
+      "nome": "parseValor rejeita letras (1e5)",
+      "status": "PASS",
+      "ev": "1e5->0"
+    },
+    {
+      "id": "V503-FIX2",
+      "nome": "CSV neutraliza formula com espacos",
+      "status": "PASS",
+      "ev": "prefixo '"
+    },
+    {
+      "id": "V503-FIX3",
+      "nome": "data inexistente recusada",
+      "status": "PASS",
+      "ev": "calendario real"
+    },
+    {
+      "id": "V503-VERSAO",
+      "nome": "versao unica v50.3-SC",
+      "status": "FAIL",
+      "ev": "v50.6-SC"
+    },
+    {
+      "id": "V503-XSS",
+      "nome": "escapar HTML",
+      "status": "PASS",
+      "ev": "escapado"
+    },
+    {
+      "id": "V503-FOTO",
+      "nome": "fotoSegura recusa javascript:",
+      "status": "PASS",
+      "ev": "recusada"
+    },
+    {
+      "id": "V503-DEDUP",
+      "nome": "duplicidade por chave",
+      "status": "PASS",
+      "ev": "detectada"
+    },
+    {
+      "id": "V503-BACKUP",
+      "nome": "backup sem segredo",
+      "status": "PASS",
+      "ev": "sem senha"
+    },
+    {
+      "id": "V503-QR-INVALIDO",
+      "nome": "QR invalido nao inventa",
+      "status": "PASS",
+      "ev": "null"
+    },
+    {
+      "id": "V503-DEBUG",
+      "nome": "debug bloqueia escrita producao",
+      "status": "PASS",
+      "ev": "DEBUG_ISOLADO"
+    },
+    {
+      "id": "V503-QR-REAL",
+      "nome": "QR NFC-e real SC",
+      "status": "BLOCKED",
+      "ev": "amostra real ausente no workspace"
+    },
+    {
+      "id": "V503-SAMSUNG",
+      "nome": "camera Samsung fisica",
+      "status": "BLOCKED",
+      "ev": "aparelho indisponivel"
+    },
+    {
+      "id": "V503-SEF",
+      "nome": "consulta oficial SEF-SC",
+      "status": "BLOCKED",
+      "ev": "Cloudflare humano/certificado contabilista"
+    },
+    {
+      "id": "V503-PHP",
+      "nome": "PHP real cURL/SimpleXML",
+      "status": "BLOCKED",
+      "ev": "sem binario PHP no ambiente"
+    }
+  ]
+}

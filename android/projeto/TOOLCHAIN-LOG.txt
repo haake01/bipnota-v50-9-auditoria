@@ -1,0 +1,3 @@
+v50.8-SC 24/12/2026
+Toolchain local ~/workspace/toolchains JDK17 + Android SDK build-tools 34.0.0.
+build-manual.sh recompila APK BipNota-v50.8-SC-debug.apk com.bipnota.atlas versionCode 58 versionName v50.8-SC, apksigner v2+v3.

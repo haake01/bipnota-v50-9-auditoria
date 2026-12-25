@@ -1,0 +1,172 @@
+{
+  "versao": "v50.6-SC",
+  "versionCode": 56,
+  "applicationId": "com.bipnota.atlas",
+  "resumo": {
+    "pass": 19,
+    "fail": 0,
+    "blocked_external": 0
+  },
+  "evidencias": {
+    "A_sintetico_unitario": {
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "pass": 19,
+      "fail": 0,
+      "nota": "localStorage simulado NAO e prova de persistencia em Android real"
+    },
+    "B_navegador_real": {
+      "pass": 0,
+      "nota": "nao executado nesta entrega"
+    },
+    "C_android_camera_fisica": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "Samsung fisico/camera",
+        "APK instalado/executado",
+        "JPEG/DCTDecode no aparelho"
+      ]
+    },
+    "D_nfce_sefsc_real": {
+      "status": "BLOCKED_EXTERNAL",
+      "itens": [
+        "NFC-e real de SC ausente",
+        "consulta oficial SEF-SC (assistida)"
+      ]
+    }
+  },
+  "testes": [
+    {
+      "id": "T01",
+      "nome": "Inicializacao versao unica",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "v50.6-SC"
+    },
+    {
+      "id": "T02",
+      "nome": "QR valido (sintetico) -> chave/DV, nao oficial",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "422612"
+    },
+    {
+      "id": "T03",
+      "nome": "QR invalido nao inventa",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "null"
+    },
+    {
+      "id": "T04",
+      "nome": "QR duplicado detectado",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "mesma chave"
+    },
+    {
+      "id": "T05",
+      "nome": "Imagem com QR -> jsQR -> processador",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "lado=294"
+    },
+    {
+      "id": "T06",
+      "nome": "PDF texto -> QR",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "texto"
+    },
+    {
+      "id": "T07",
+      "nome": "PDF QR imagem Flate -> QR",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "imagens=1"
+    },
+    {
+      "id": "T08",
+      "nome": "PDF multipagina/multi-imagem + vetorial Flate",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "imagens=2 vetorial=pdf-vetorial paginasVet=1"
+    },
+    {
+      "id": "T08b",
+      "nome": "PDF vetorial plain; sem QR/invalido nao inventa",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "vet=1 sem=0 motivos=qr_vetorial_nao_legivel_ou_ausente"
+    },
+    {
+      "id": "T09",
+      "nome": "Chave manual 44 -> pendente nao oficial",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "https://sat.sef.sc.gov.br/nfce/c"
+    },
+    {
+      "id": "T10",
+      "nome": "Validacao valores centavos/divergencia",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "soma=3888"
+    },
+    {
+      "id": "T11",
+      "nome": "Persistencia pendente fora saldo",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "localStorage"
+    },
+    {
+      "id": "T12",
+      "nome": "Fechar e reabrir mantem dados",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "total=38.88"
+    },
+    {
+      "id": "T13",
+      "nome": "Historico localiza compra",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "busca arroz"
+    },
+    {
+      "id": "T14",
+      "nome": "Detalhes: itens/loja/fonte teste",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "MERCADO TESTE LTDA fonte=teste"
+    },
+    {
+      "id": "T15",
+      "nome": "CSV aberto/conferido nao oficial, formula-safe",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "\"2026-12-24\";\"MERCADO TESTE LTDA\";\"Outros\";\"Pix\";\"38,88\";\"Documento de teste (sintético) —"
+    },
+    {
+      "id": "T16",
+      "nome": "Backup JSON validar+restaurar",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "validar=true"
+    },
+    {
+      "id": "T17",
+      "nome": "Integridade: sintetico/pendente fora saldo, CSV injection",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "fora saldo"
+    },
+    {
+      "id": "T18",
+      "nome": "Regressao/divergencia versao-docs-APK-assets",
+      "classificacao": "A) TESTE AUTOMATIZADO SINTETICO (Node/DOM simulado)",
+      "status": "PASS",
+      "ev": "APP_VERSAO=LEIA=README=manual=matrizes=gradle=build=assets=APK v50.6-SC/56"
+    }
+  ]
+}

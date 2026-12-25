@@ -1,0 +1,162 @@
+*{box-sizing:border-box}
+:root{--verde:#0b7a3e;--verde-escuro:#075c2e;--amarelo:#ffd21f;--fundo:#f2f7f3;--texto:#17251b;--suave:#5a6b5f;--borda:#d7e4da}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);font-size:17px;padding-bottom:92px}
+.topo{display:flex;align-items:center;gap:14px;background:var(--verde);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5}
+.topo h1{margin:0;font-size:28px;line-height:1}
+.topo p{margin:2px 0 0;font-size:14px;opacity:.92}
+.logo{width:52px;height:52px;border-radius:12px;background:#fff}
+.topo .btn{margin-left:auto}
+main{max-width:760px;margin:0 auto;padding:16px}
+.view{display:none}
+.view.ativa{display:block}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.cartao h2{margin:0 0 12px;font-size:21px}
+.destaque{background:linear-gradient(135deg,var(--verde),var(--verde-escuro));color:#fff;border:none}
+.destaque .suave{color:#dff3e5}
+.rotulo{margin:0;text-transform:uppercase;letter-spacing:.06em;font-size:13px;opacity:.9}
+.valorzao{font-size:42px;font-weight:800;margin:6px 0}
+.suave{color:var(--suave);font-size:15px}
+.dica{color:var(--suave);font-size:15px;text-align:center}
+.btn{background:var(--verde);color:#fff;border:none;border-radius:12px;padding:13px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.secundario{background:#e7f3ea;color:var(--verde-escuro);border:1px solid var(--borda)}
+.btn.claro{background:var(--amarelo);color:#17251b}
+.btn.grande{width:100%;padding:16px;font-size:18px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acoes-rapidas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:520px){.acoes-rapidas{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--borda);border-radius:10px;font-size:17px;margin-top:5px;background:#fff;color:var(--texto)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:16px 0}
+.aceite input{width:24px;height:24px;flex:none;margin:0}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.linha2{grid-template-columns:1fr}}
+.previa{width:100%;max-height:340px;object-fit:contain;border-radius:12px;border:1px solid var(--borda);margin-top:10px}
+.oculto{display:none!important}
+.compra{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--borda)}
+.compra:last-child{border-bottom:none}
+.compra .info{min-width:0}
+.compra .loja{font-weight:700}
+.compra .detalhe{color:var(--suave);font-size:14px}
+.compra .valor{font-weight:800;white-space:nowrap;text-align:right}
+.compra button{background:none;border:none;color:#b3261e;font-size:15px;cursor:pointer;padding:2px 0}
+.barra-linha{margin:10px 0}
+.barra-topo{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.barra{height:12px;background:#e7f3ea;border-radius:99px;overflow:hidden;margin-top:4px}
+.barra>i{display:block;height:100%;background:var(--verde);border-radius:99px}
+.vazio{color:var(--suave);text-align:center;padding:14px 0}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:16px;max-width:88%;line-height:1.4}
+.msg.eu{background:var(--verde);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.bip{background:#e7f3ea;align-self:flex-start;border-bottom-left-radius:4px}
+.linha-chat{display:flex;gap:8px}
+.linha-chat input{margin-top:0}
+.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borda);display:grid;grid-template-columns:repeat(5,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.abas button{background:none;border:none;padding:9px 2px;font-size:21px;color:var(--suave);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.abas button span{font-size:12px;font-weight:600}
+.abas button.ativa{color:var(--verde)}
+.aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;background:#17251b;color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:16px;line-height:1.35;z-index:9;max-width:min(92vw,480px);text-align:center;pointer-events:none}
+.presente{border:2px dashed var(--verde);border-radius:16px;padding:16px;margin-top:14px;background:#f4fbf6}
+.presente h3{margin:0 0 6px;color:var(--verde-escuro)}
+.presente .codigo{font-size:22px;font-weight:800;letter-spacing:.08em}
+.presente .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.presente .qr{display:flex;justify-content:center;margin:10px 0}
+.presente .qr img,.presente .qr canvas{border:8px solid #fff;box-shadow:0 0 0 1px var(--borda)}
+@media print{
+  body *{visibility:hidden}
+  .presente,.presente *{visibility:visible}
+  .presente{display:none;position:absolute;top:24px;left:24px;right:24px}
+  .presente.imprimindo{display:block}
+  .presente .acoes,.presente .suave:last-child{display:none}
+}
+
+.alerta-gerencial{background:#fff3cd;border:3px solid #b3261e;border-radius:16px;padding:16px;margin:14px 0;color:#5f1410}
+.alerta-gerencial-titulo{font-size:24px;font-weight:800;line-height:1.25;margin:0 0 8px;color:#b3261e}
+.selo-gerencial{display:inline-block;background:#fff3cd;border:1px solid #b3261e;color:#b3261e;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-top:4px}
+
+.banner-validade{background:#fff3cd;border:3px solid #b3261e;border-radius:16px;padding:16px;margin-bottom:16px;color:#5f1410;font-size:20px;font-weight:800;line-height:1.35}
+.banner-validade button{margin-top:10px}
+.banner-validade .btn-assinar-definitiva{display:block;margin-top:12px}
+.texto-assinar-definitiva{font-size:17px;font-weight:700;line-height:1.35;margin:12px 0 0}
+.tela-expirado{position:fixed;inset:0;background:rgba(10,30,18,.88);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.tela-expirado-caixa{background:#fff;border-radius:20px;padding:24px;max-width:520px;width:100%;text-align:center}
+.tela-expirado-caixa h2{color:#b3261e;font-size:26px}
+.tela-expirado-caixa .btn{display:block;width:100%;margin:12px 0}
+
+/* Avaliação pré-expiração (v14) */
+.pergunta-avaliacao{font-size:20px;font-weight:800;margin:22px 0 10px;line-height:1.35}
+.estrelas{display:flex;gap:6px}
+.estrelas button{background:none;border:none;font-size:52px;line-height:1;color:#e6a817;cursor:pointer;padding:4px}
+.opcoes-avaliacao{display:flex;flex-wrap:wrap;gap:10px}
+.opcoes-avaliacao button{background:#e7f3ea;color:var(--verde-escuro);border:2px solid var(--borda);border-radius:99px;padding:13px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.opcoes-avaliacao button.selecionada{background:var(--verde);color:#fff;border-color:var(--verde)}
+
+/* Aviso de atualização instalada (v15) */
+.tela-atualizacao{position:fixed;inset:0;background:rgba(10,30,18,.88);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
+.tela-atualizacao.oculto{display:none}
+.tela-atualizacao-caixa{background:#fff;border-radius:20px;padding:28px 24px;max-width:520px;width:100%;text-align:center}
+.tela-atualizacao-icone{font-size:56px;margin:0}
+.tela-atualizacao-caixa h2{font-size:30px;margin:10px 0;color:var(--verde-escuro,#14532d)}
+.tela-atualizacao-novidades{font-size:21px;line-height:1.45;margin:12px 0}
+.tela-atualizacao-nota{font-size:17px;color:#444;margin:8px 0 18px}
+.tela-atualizacao-caixa .btn{display:block;width:100%;font-size:22px;padding:18px}
+
+.btn-plataforma{margin:8px 0;font-size:1.25rem;padding:18px}
+.btn-plataforma.destaque{outline:4px solid #ffd23f;box-shadow:0 0 0 3px #0b7a3e}
+.passo-iphone{font-size:1.3rem;font-weight:700;background:#e8f6ec;border-radius:14px;padding:16px;margin:10px 0}
+
+/* Fluxo guiado v18: instalar (so 2 botoes amarelos) -> cadastro -> app */
+body.fluxo-guiado{padding-bottom:0}
+body.fluxo-guiado .abas,body.fluxo-guiado .topo{display:none!important}
+.tela-instalar{text-align:center;padding:28px 6px;min-height:calc(100dvh - 40px);display:flex;flex-direction:column;justify-content:center}
+.icone-instalar{width:170px;height:170px;border-radius:32px;margin:0 auto 26px}
+.tela-instalar h2{font-size:28px;margin:18px 0 22px}
+.btn-amarelo{background:var(--amarelo);color:#17251b;font-size:1.45rem;font-weight:700;width:100%;min-height:84px;padding:22px 16px;margin:10px 0;box-shadow:0 3px 0 #c9a400}
+
+.mini-foto{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:0 0 auto;border:1px solid var(--borda)}
+.compra .btn-refoto{color:#0b6e2f;font-weight:700;font-size:16px;padding:6px 0}
+.completar-total{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:6px}
+.completar-total input{width:110px;padding:8px;font-size:16px}
+.completar-total button{background:#0b6e2f;color:#fff;border-radius:10px;padding:9px 12px;font-weight:700}
+
+/* Pós-instalação em destaque (v28, Kleber 2026-12-22) */
+.tela-instalado{position:fixed;inset:0;background:rgba(10,30,18,.92);z-index:70;display:flex;align-items:center;justify-content:center;padding:18px}
+.tela-instalado.oculto{display:none}
+.tela-instalado-caixa{background:#fff;border:6px solid var(--amarelo);border-radius:24px;padding:30px 24px;max-width:520px;width:100%;text-align:center}
+.tela-instalado-icone{width:150px;height:150px;border-radius:30px;margin:0 auto}
+.tela-instalado-caixa h2{font-size:52px;line-height:1.05;margin:16px 0 10px;color:var(--verde-escuro);letter-spacing:.02em}
+.tela-instalado-texto{font-size:26px;line-height:1.4;margin:10px 0}
+.tela-instalado-nota{font-size:19px;line-height:1.4;color:#444;margin:10px 0 20px}
+.tela-instalado-caixa .btn{display:block;width:100%;font-size:24px;padding:20px}
+
+.btn-icone-instalar,.btn-icone-instalado{background:none;border:0;padding:0;cursor:pointer;display:block;margin:0 auto}.btn-icone-instalar .icone-instalar{margin-bottom:26px}.btn-icone-instalado:active,.btn-icone-instalar:active{transform:scale(.97)}.tela-instalado-texto{font-weight:700}
+
+/* v30: saldo detalhado + completar pendente grande na tela inicial */
+.saldo-detalhe{font-size:19px;font-weight:700;line-height:1.4;margin:4px 0}
+.cartao-pendentes{border:3px solid var(--amarelo);background:#fffbe6}
+.cartao-pendentes h2{font-size:24px}
+.pendente-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--borda)}
+.pendente-item:last-child{border-bottom:none}
+.pendente-info{min-width:0;flex:1}
+.pendente-info .loja{font-weight:800;font-size:19px}
+.pendente-info .detalhe{color:var(--suave);font-size:15px}
+.completar-total.grande{flex-direction:column;align-items:stretch;gap:10px;margin-top:10px}
+.completar-total.grande label{font-size:19px;margin:0}
+.completar-total.grande input{width:100%;font-size:28px;font-weight:800;padding:14px;border:2px solid var(--verde)}
+.completar-total.grande button{width:100%;font-size:21px;padding:17px;border-radius:14px}
+
+.titulo-instalar{font-size:2rem;text-align:center;margin:.2rem 0 1rem}
+.btn-verde-entrar{background:#0b7a3e;color:#fff;font-weight:800}
+
+.consulta-sefaz{border:2px solid #f5c400;border-radius:12px;padding:12px;margin:10px 0;background:#fffbe6;color:#222}
+.consulta-sefaz p{font-size:17px;line-height:1.4}
+.btn-sefaz{display:block;text-align:center;background:#0a7a42;color:#fff;font-weight:800;font-size:19px;padding:14px;border-radius:10px;text-decoration:none;margin:8px 0}
+.consulta-sefaz button{width:100%;font-size:18px;font-weight:700;padding:13px;margin:6px 0;border-radius:10px}
+.colar-sefaz textarea{width:100%;font-size:17px;padding:10px;box-sizing:border-box}
+
+/* AUDITORIA Fase 1: logo clicavel + banner aguardando conexao */
+.btn-logo-topo{background:none;border:0;padding:0;cursor:pointer;line-height:0;border-radius:12px}
+.btn-logo-topo:active{transform:scale(.97)}
+.btn-logo-topo:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.banner-conexao{background:#fff3cd;border:2px solid #f5c400;color:#5c4a00;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:17px;font-weight:700;line-height:1.4}

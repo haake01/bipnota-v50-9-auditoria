@@ -1,0 +1,90 @@
+{
+  "versao": "v50.8-SC",
+  "versionCode": 58,
+  "applicationId": "com.bipnota.atlas",
+  "resumo": {
+    "pass": 10,
+    "fail": 0,
+    "blocked": 0
+  },
+  "testes": [
+    {
+      "id": "A01",
+      "categoria": "A",
+      "nome": "Share: exclusao SO apos CONCLUIDO",
+      "status": "PASS",
+      "ev": "sharePodeExcluir"
+    },
+    {
+      "id": "A02",
+      "categoria": "A",
+      "nome": "Share: transicoes RECEBIDO->EM_PROCESSAMENTO->CONCLUIDO|ERRO->reprocessar",
+      "status": "PASS",
+      "ev": "transicoes"
+    },
+    {
+      "id": "A03",
+      "categoria": "A",
+      "nome": "SW: id unico, sem ultimo, fallback Cache API, erro explicito (sem fingir sucesso)",
+      "status": "PASS",
+      "ev": "sw.js"
+    },
+    {
+      "id": "A04",
+      "categoria": "A",
+      "nome": "App: lerCompartilhado nao exclui; concluir exclui; falhar preserva+reprocessar",
+      "status": "PASS",
+      "ev": "app.js"
+    },
+    {
+      "id": "A05",
+      "categoria": "A",
+      "nome": "OCR texto com desconto: soma 38,88-3,88=35,00 fonte=ocr",
+      "status": "PASS",
+      "ev": "total=35 itens=[{\"nome\":\"ARROZ\",\"valor\":24.9,\"quantidade\":0,\"unidade\":\"\",\"valorUnitario\":0},{\"nome\":\"FEIJAO\",\"valor\":8.49,\"quantidade\":0,\"unidade\":\"\",\"valorUnitario\":0},{\"nome\":\"CAFE\",\"valor\":5.49,\"quantidade\":0,\"unidade\":\"\",\"valorUnitario\":0},{\"nome\":\"Desconto\",\"valor\":-3.88}]"
+    },
+    {
+      "id": "A06",
+      "categoria": "A",
+      "nome": "OCR divergente: nao confirma, PENDENTE fora saldo, fonte=ocr",
+      "status": "PASS",
+      "ev": "pendente=true"
+    },
+    {
+      "id": "A07",
+      "categoria": "A",
+      "nome": "Regressao QR pendente + consultarSefaz assistida sem sucesso simulado",
+      "status": "PASS",
+      "ev": "codigo=consulta-assistida"
+    },
+    {
+      "id": "B-PNG",
+      "categoria": "B",
+      "nome": "OCR bytes PNG reais -> gabarito 24,90/8,49/5,49/-3,88 total 35,00",
+      "status": "PASS",
+      "ev": "bytes=83440 ms=975 conf=92 total=35 itens=24.9/8.49/5.49/-3.88 fonte=ocr"
+    },
+    {
+      "id": "B-JPG",
+      "categoria": "B",
+      "nome": "OCR bytes JPG reais -> gabarito 24,90/8,49/5,49/-3,88 total 35,00",
+      "status": "PASS",
+      "ev": "bytes=145679 ms=1035 conf=91 total=35 itens=24.9/8.49/5.49/-3.88 fonte=ocr"
+    },
+    {
+      "id": "T30",
+      "categoria": "T30",
+      "nome": "Consistencia v50.8/58 + anti-anterior + assets/APK todos + anti-perda",
+      "status": "PASS",
+      "ev": "v50.8-SC/58/com.bipnota.atlas; sem ativa v50.7/57"
+    }
+  ],
+  "categorias": {
+    "A": "unitario/sintetico",
+    "B": "OCR bytes PNG/JPEG reais",
+    "C": "navegador real: run-navegador.js/resultado-navegador.json",
+    "D": "Android compilado/assinado apksigner",
+    "E": "BLOCKED_EXTERNAL instalado/camera",
+    "F": "BLOCKED_EXTERNAL NFC-e real/SEF-SC assistido"
+  }
+}

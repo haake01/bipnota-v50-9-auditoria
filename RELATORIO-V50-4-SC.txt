@@ -1,0 +1,34 @@
+HISTORICO — documento de versao anterior; corrente = v50.7-SC/57/com.bipnota.atlas (LEIA_PRIMEIRO.md)
+BIPNOTA V50.4-SC — ORDEM EXECUTIVA FINAL (24/12/2026)
+Base: V50.3-SC preservada (ZIP SHA-256 4158a74dcb83ec1170cfc94e6fcc65f96f65a28e76f0184390359b9ee21f1364).
+Nada publicado em producao. Debug isolado mantido. APK debug NAO comercial.
+
+CORRECAO P3 (causa-raiz): fonteDados='pendente' + pendente=false entrava
+no saldo com rotulo "Pendente de confirmacao". Reconciliacao na origem:
+confirmada sem fonte oficial/OCR = 'consumidor' (confirmacao manual/
+legada/consciente). Aplicada em normalizarCompra (migracao legado),
+completarTotalPendente, aplicarEdicaoCompra, salvamento manual e
+rotuloFonteDados/CSV. pendente=true continua fora do saldo.
+
+TESTES EXECUTADOS AGORA:
+- V50.4: 13 PASS / 0 FAIL / 4 BLOCKED. Jornada integral local com QR
+  SC SINTETICO identificado + DANFE fixture (itens 24,90+8,49+5,49=
+  38,88): parse QR -> pendente -> aplicar DANFE -> salvar -> fechar/
+  reabrir -> historico -> CSV gerado, aberto e conferido
+  (testes-v504/jornada-v504.csv). Duplicidade e QR invalido PASS.
+- T01-T20: 19 PASS / 0 FAIL / 1 BLOCKED (camera fisica).
+- Regressao V50.1/V50.2/V50.3: unico FAIL = assert de versao antiga,
+  esperado apos bump; demais PASS/BLOCKED inalterados. 30 ciclos e
+  100 combinacoes da V50.3 seguem PASS.
+- Java contrato Android: 26 PASS. APK debug compilado, apksigner
+  v2+v3 Verifies, versionCode 54, SHA-256 no manifesto.
+  APK INSTALADO/EXECUTADO/CAMERA: NAO (sem adb/emulador/dispositivo).
+
+BLOCKED reais: QR NFC-e real SC ausente (sintetico nao e prova real);
+Samsung fisico; consulta oficial SEF-SC (Cloudflare humano/certificado
+contabilista vinculado); PHP real sem binario; auth/licenca servidor;
+rotacao codigo proprietario; Cakto PJ.
+
+CLASSIFICACAO: MVP TESTAVEL — APROVACAO OPERACIONAL PENDENTE.
+Comercial: NO-GO. Proxima acao minima: QR real SC + teste Samsung
+fisico + autorizacao expressa de Kleber.

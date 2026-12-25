@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path');
+const {criarAmbiente}=require('../testes-v47/lib/env');
+let R=[];const t=(id,n,ok,ev)=>R.push({id,nome:n,status:ok===null?'BLOCKED':ok?'PASS':'FAIL',ev:String(ev||'')});
+const pwa=path.join(__dirname,'../pwa/app'); const a=criarAmbiente(pwa),api=a.api;
+t('V502-01','versao unica',api.APP_VERSAO==='v50.2-SC',api.APP_VERSAO);
+const csv=api.gerarCsvCompras([{data:'2026-12-24',loja:'=HYPERLINK("x")',categoria:'+cmd',pagamento:'Pix',total:10,fonteDados:'consumidor'}]);
+t('V502-02','CSV sem formula injection',csv.includes("\"'=HYPERLINK")&&csv.includes("\"'+cmd"),'prefixo apostrofo');
+t('V502-03','parseValor negativo/ambiguo recusado',api.parseValor('-50,00')===0&&api.parseValor('1,2,3')===0&&api.parseValor('1.234,56')===1234.56,'parseValor');
+const readme=fs.readFileSync(path.join(pwa,'README.md'),'utf8');
+t('V502-04','sem codigo proprietario no cliente',!/VIP[-]KMH/.test(readme+fs.readFileSync(path.join(pwa,'app.js'),'utf8')),'varredura');
+t('V502-05','jornada local: confirmar->historico->CSV->backup',(()=>{const c={id:'j1',loja:'Loja',data:'2026-12-24',total:38.88,itens:[{nome:'A',valor:38.88}],pendente:false,fonteDados:'ocr'};return api.compraConfirmada(c)&&api.filtrarHistorico([c],{}).length===1&&api.gerarCsvCompras([c]).includes('38,88')&&api.validarBackup(api.montarBackupExportavel({compras:[c],perfil:{titular:'T'}},[])).ok})(),'jornada pura local');
+t('V502-06','QR real SC',null,'insumo real ausente');
+t('V502-07','Samsung fisico',null,'aparelho indisponivel');
+console.log(R.map(x=>x.id+' '+x.status+' '+x.nome+' — '+x.ev).join('\n'));
+const res={pass:R.filter(x=>x.status==='PASS').length,fail:R.filter(x=>x.status==='FAIL').length,blocked:R.filter(x=>x.status==='BLOCKED').length};
+console.log('TOTAL',JSON.stringify(res));fs.writeFileSync(path.join(__dirname,'resultado-v502.json'),JSON.stringify({resumo:res,testes:R},null,2));
+if(res.fail)process.exit(1);

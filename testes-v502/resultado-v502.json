@@ -1,0 +1,51 @@
+{
+  "resumo": {
+    "pass": 4,
+    "fail": 1,
+    "blocked": 2
+  },
+  "testes": [
+    {
+      "id": "V502-01",
+      "nome": "versao unica",
+      "status": "FAIL",
+      "ev": "v50.4-SC"
+    },
+    {
+      "id": "V502-02",
+      "nome": "CSV sem formula injection",
+      "status": "PASS",
+      "ev": "prefixo apostrofo"
+    },
+    {
+      "id": "V502-03",
+      "nome": "parseValor negativo/ambiguo recusado",
+      "status": "PASS",
+      "ev": "parseValor"
+    },
+    {
+      "id": "V502-04",
+      "nome": "sem codigo proprietario no cliente",
+      "status": "PASS",
+      "ev": "varredura"
+    },
+    {
+      "id": "V502-05",
+      "nome": "jornada local: confirmar->historico->CSV->backup",
+      "status": "PASS",
+      "ev": "jornada pura local"
+    },
+    {
+      "id": "V502-06",
+      "nome": "QR real SC",
+      "status": "BLOCKED",
+      "ev": "insumo real ausente"
+    },
+    {
+      "id": "V502-07",
+      "nome": "Samsung fisico",
+      "status": "BLOCKED",
+      "ev": "aparelho indisponivel"
+    }
+  ]
+}
